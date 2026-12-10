@@ -116,6 +116,7 @@ function show(k){if(P)P.textContent=k>0?at(k-1):'';if(C)C.textContent=at(k);if(X
 function tick(k){show(k);if(k>=N-1){setTimeout(()=>tick(0),3000);return}const p=k/(N-1);setTimeout(()=>tick(k+1),260+900*p*p*p)}
 show(0);setTimeout(()=>tick(1),400);
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(o=>{o.style.background='transparent';o.style.color='#0B1626'});b.style.background='#0B1626';b.style.color='#EDEAE6';}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(id==='contact'){const f=document.getElementById('f-name');if(f)setTimeout(()=>f.focus({preventScroll:true}),700);}}));
 let fleet='';document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{fleet=b.textContent.trim();}));
 const F=document.getElementById('lead'),E=document.getElementById('ferr'),B=document.getElementById('send'),TO='office@motionmedia.ro';
 function err(m){E.textContent=m;E.style.display=m?'block':'none';}
@@ -133,7 +134,6 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
   document.getElementById('form').style.display='none';document.getElementById('sent').style.display='block';
  }catch(e){B.disabled=false;B.style.opacity='';B.textContent=lbl;
   const body=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,x])=>k+': '+x).join('\n');
-  err('Nu am putut trimite formularul. Scrie-ne direct la '+TO+' sau încearcă din nou.');
-  window.location.href='mailto:'+TO+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);}
+  E.innerHTML='Nu am putut trimite formularul. Încearcă din nou sau <a href="mailto:'+TO+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'" style="color:inherit;text-decoration:underline">trimite-ne un e-mail</a>.';E.style.display='block';}
 });
 </script></body></html>
