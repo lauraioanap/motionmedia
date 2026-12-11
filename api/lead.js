@@ -31,6 +31,58 @@ const isPhone = (c) => { const n = c.replace(/[^0-9]/g, ''); return /^[+0-9 ()./
 const eur = (n) => '€' + n.toLocaleString('ro-RO');
 const firstName = (n) => clean(n, 80).split(' ')[0] || '';
 
+
+// ---------- calendar (ora României) ----------
+const TZ = 'Europe/Bucharest';
+const HOLIDAYS = ['01-01', '01-02', '01-06', '01-07', '01-24', '05-01', '06-01', '08-15', '11-30', '12-01', '12-25', '12-26'];
+const TIMES = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+const INVITE_TIMES = ['10:00', '13:00', '16:00'];
+function partsInTZ(date) {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const o = {}; f.formatToParts(date).forEach((p) => { o[p.type] = p.value; });
+  return o;
+}
+function localToUTC(ymd, hm) { // 'YYYY-MM-DD', 'HH:MM' în ora României -> Date (UTC)
+  const [y, m, d] = ymd.split('-').map(Number), [H, M] = hm.split(':').map(Number);
+  let t = Date.UTC(y, m - 1, d, H, M) - 2 * 3600e3;
+  for (let i = 0; i < 2; i++) { const p = partsInTZ(new Date(t)); const got = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); t += Date.UTC(y, m - 1, d, H, M) - got; }
+  return new Date(t);
+}
+function isWorkday(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number), wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return wd !== 0 && wd !== 6 && !HOLIDAYS.includes(ymd.slice(5));
+}
+function nextWorkdays(n, from) {
+  const out = []; const p = partsInTZ(from || new Date()); let t = Date.UTC(+p.year, +p.month - 1, +p.day);
+  while (out.length < n) { t += 864e5; const ymd = new Date(t).toISOString().slice(0, 10); if (isWorkday(ymd)) out.push(ymd); }
+  return out;
+}
+function roDate(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return new Intl.DateTimeFormat('ro-RO', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+const slotLabel = (s) => `${roDate(s.slice(0, 10))}, ora ${s.slice(11, 16)}`;
+function validSlot(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) return false;
+  const ymd = s.slice(0, 10), hm = s.slice(11);
+  if (!TIMES.includes(hm) || !isWorkday(ymd)) return false;
+  const t = localToUTC(ymd, hm).getTime();
+  return t > Date.now() + 2 * 3600e3 && t < Date.now() + 62 * 864e5;
+}
+function ics(d, slot, mode, details) {
+  const st = localToUTC(slot.slice(0, 10), slot.slice(11)), en = new Date(st.getTime() + 30 * 60e3);
+  const f = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const e = (x) => String(x || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Motion Media//Programare//RO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${crypto.randomUUID()}@motionmedia.ro`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(st)}`, `DTEND:${f(en)}`,
+    `SUMMARY:${e('Motion Media × ' + d.o)}`, `DESCRIPTION:${e((mode === 'video' ? 'Discuție video' : 'Discuție telefonică') + '. ' + (details || ''))}`,
+    `LOCATION:${e(mode === 'video' ? (details || 'Video') : 'Telefon')}`, `ORGANIZER;CN=Motion Media:mailto:${process.env.SMTP_USER || 'office@motionmedia.ro'}`,
+    'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Discuție Motion Media', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+const btn = (href, label, alt) => `<a href="${href}" style="display:inline-block;background:${alt ? '#ffffff' : '#CAD49A'};color:#0B1626;border:1px solid ${alt ? '#0B1626' : '#CAD49A'};padding:12px 20px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
+const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Director Comercial · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
+const LEGAL = '<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>';
+
 function transport() {
   return nodemailer.createTransport({
     host: 'smtp.gmail.com', port: 465, secure: true,
@@ -92,13 +144,34 @@ ${example}
 <li>Producția materialelor: între €35 și €50 pe scuter, o singură dată.</li>
 <li>Exclusivitate pe categoria ta de produse: +20–30% la prețul pachetului.</li>
 <li>Prețurile sunt în euro, fără TVA. Facturăm în lei, la cursul BNR din ziua facturării.</li>
-<li>Oferta este valabilă ${esc(ed.validity)} de la data trimiterii.</li>
+<li>Prețurile din această ofertă sunt garantate ${esc(ed.validity)} de la data trimiterii, în limita scuterelor disponibile în zonele alese.</li>
 </ul>
 ${note}
 <p style="margin:0 0 16px">Dacă vrei să mergem mai departe, răspunde la acest e-mail sau sună-ne la ${esc(PHONE)}. Stabilim împreună zonele, perioada și macheta.</p>
-<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Director Comercial · Motion Media<br>${esc(PHONE)} · office@motionmedia.ro · motionmedia.ro</p>
-<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>
+${SIGN}${LEGAL}
 </div>`;
+}
+
+
+// ---------- invitația la discuție (ciornă editabilă) ----------
+const INVITE_DEFAULTS = {
+  subject: (d) => `Hai să vorbim 15 minute despre ${d.o}`,
+  intro: (d) => d.p === 'brand'
+    ? `Îți mulțumim pentru interesul față de Motion Media. Ca să-ți pregătim o ofertă pe măsura campaniei ${d.o}, hai să vorbim 15 minute despre zone, perioadă și obiective.`
+    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim 15 minute despre zonele în care lucrați și despre cutiile curierilor.`,
+};
+function inviteHtml(d, ed, tok) {
+  const days = nextWorkdays(3);
+  const base = `${SITE}/programare.html?t=${encodeURIComponent(tok)}`;
+  const rows = days.map((ymd) => `<tr><td style="padding:10px 12px 4px 0;font-size:14px;color:#0B1626;font-weight:bold;white-space:nowrap;vertical-align:top">${esc(roDate(ymd))}</td></tr><tr><td style="padding:0 0 6px">${INVITE_TIMES.map((hm) => btn(`${base}&s=${ymd}T${hm}`, hm, true)).join('')}</td></tr>`).join('');
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
+<p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
+<p style="margin:0 0 16px">${esc(ed.intro).replace(/\n/g, '<br>')}</p>
+<p style="margin:0 0 6px"><strong>Alege până la 3 variante, în zile diferite.</strong> Apasă pe o oră și se deschide calendarul, unde poți adăuga celelalte variante.</p>
+<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 12px">${rows}</table>
+<p style="margin:0 0 16px">${btn(base, 'alte zile și ore →')}</p>
+<p style="margin:0 0 16px;font-size:13px;color:#5B6270">Orele sunt în ora României. După ce alegi, îți confirmăm o variantă și primești invitația direct în calendar.</p>
+${SIGN}${LEGAL}</div>`;
 }
 
 // ---------- e-mailuri ----------
@@ -121,29 +194,37 @@ async function handleLead(req, res) {
   };
   if (!d.p || !d.n || !d.o || !(isMail(d.k) || isPhone(d.k))) return res.status(400).json({ ok: false, error: 'invalid' });
   if (!(d.p === 'brand' ? BRAND_SC : FLEET_SC).includes(d.s)) return res.status(400).json({ ok: false, error: 'scooters' });
+  const cs = b.consents || {};
+  if (cs.terms !== true || cs.privacy !== true || cs.contact !== true) return res.status(400).json({ ok: false, error: 'consents' });
   if (!STARTS.includes(d.st)) d.st = '';
   const email = isMail(d.k) ? d.k : '';
+  d.e = email;
+  const now = new Date();
+  const when = new Intl.DateTimeFormat('ro-RO', { timeZone: TZ, dateStyle: 'long', timeStyle: 'medium' }).format(now);
 
   const img = (v, re, max) => (typeof v === 'string' && re.test(v) && v.length <= max ? v : null);
   const mock = d.p === 'brand' ? img(b.mockup, /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/, 2_000_000) : null;
   const logo = d.p === 'brand' ? img(b.logo, /^data:image\/png;base64,[A-Za-z0-9+/=]+$/, 2_000_000) : null;
   const logoName = clean(b.logoName, 80).replace(/[^\w.\- ]/g, '') || 'logo.png';
 
+  const tok = sign({ ...d, ts: Date.now() });
   const tag = d.p === 'brand' ? '[BRAND]' : '[FLOTĂ]';
   const rows = [
     ['Profil', d.p === 'brand' ? 'Brand' : 'Flotă de scutere'], ['Nume', d.n], [d.p === 'brand' ? 'Brand' : 'Firmă / flotă', d.o],
     ['Contact', d.k], ['Oraș', d.c], ['Scutere', d.s], ['Start', d.st], ['Logo', logo ? 'atașat, cu simularea' : ''],
+    ['Acorduri', `Termeni și condiții (v. ${clean(cs.termsVersion, 12) || '-'}), Politica de confidențialitate (v. ${clean(cs.privacyVersion, 12) || '-'}), acord de contactare — bifate pe ${when}`],
   ];
 
-  let draft = '';
-  if (d.p === 'brand') {
-    const ed = { intro: DEFAULTS.intro(d), note: '', validity: DEFAULTS.validity() };
-    const link = `${SITE}/api/lead?a=review&t=${encodeURIComponent(sign({ ...d, e: email, ts: Date.now() }))}`;
-    draft = `<h3 style="font-family:Arial,sans-serif;margin:32px 0 8px">Ciorna ofertei</h3>
-<p style="font-family:Arial,sans-serif;font-size:14px;color:#5B6270;margin:0 0 12px">${email ? 'Verific-o, modific-o dacă vrei, apoi trimite-o clientului dintr-un singur click.' : 'Clientul a lăsat doar telefon: sună-l. Poți folosi textul de mai jos ca reper.'}</p>
-${email ? `<p style="margin:0 0 20px"><a href="${link}" style="display:inline-block;background:#CAD49A;color:#0B1626;padding:14px 22px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none">Verifică și trimite oferta →</a></p>` : ''}
-<div style="border:1px solid #E2DED8;border-radius:12px;padding:20px">${offerHtml(d, ed)}</div>`;
+  const review = (m) => `${SITE}/api/lead?a=review&m=${m}&t=${encodeURIComponent(tok)}`;
+  let actions;
+  if (email) {
+    actions = `<h3 style="font-family:Arial,sans-serif;margin:28px 0 8px">Ce trimitem clientului?</h3>
+<p style="font-family:Arial,sans-serif;font-size:14px;color:#5B6270;margin:0 0 12px">Alege una dintre ciorne. Se deschide o pagină unde o verifici și o modifici. Nu pleacă nimic până nu apeși „trimite”.</p>
+<p style="margin:0 0 8px">${d.p === 'brand' ? btn(review('offer'), 'Ciorna ofertei →') : ''}${btn(review('invite'), 'Ciorna invitației la discuție →', d.p === 'brand')}</p>`;
+  } else {
+    actions = `<p style="font-family:Arial,sans-serif;font-size:14px;margin:24px 0 0;background:#FFF4D6;padding:12px 14px;border-radius:10px">Clientul a lăsat doar telefon: <strong>${esc(d.k)}</strong>. Sună-l. ${d.p === 'brand' ? 'Ciorna ofertei de mai jos îți poate servi ca reper.' : ''}</p>`;
   }
+  const draft = d.p === 'brand' ? `<h3 style="font-family:Arial,sans-serif;margin:32px 0 8px">Previzualizare: ciorna ofertei</h3><div style="border:1px solid #E2DED8;border-radius:12px;padding:20px">${offerHtml(d, { intro: DEFAULTS.intro(d), note: '', validity: DEFAULTS.validity() })}</div>` : '';
 
   const atts = [];
   if (mock) atts.push({ filename: 'simulare-scuter.jpg', path: mock, cid: 'mock@mm' });
@@ -156,7 +237,7 @@ ${email ? `<p style="margin:0 0 20px"><a href="${link}" style="display:inline-bl
       to: process.env.LEAD_TO || process.env.SMTP_USER,
       replyTo: email || undefined,
       subject: `${tag} Cerere nouă — ${d.o}`,
-      html: `<div style="font-family:Arial,sans-serif;color:#0B1626"><h2 style="margin:0 0 16px">${tag} ${esc(d.o)}</h2>${leadTable(rows)}${mock ? '<p style="margin:20px 0 6px;font-family:Arial,sans-serif">Simularea trimisă clientului:</p><img src="cid:mock@mm" width="560" style="max-width:100%;border-radius:8px">' : ''}${draft}</div>`,
+      html: `<div style="font-family:Arial,sans-serif;color:#0B1626"><h2 style="margin:0 0 16px">${tag} ${esc(d.o)}</h2>${leadTable(rows)}${mock ? '<p style="margin:20px 0 6px;font-family:Arial,sans-serif">Simularea trimisă clientului:</p><img src="cid:mock@mm" width="560" style="max-width:100%;border-radius:8px">' : ''}${actions}${draft}</div>`,
       attachments: atts,
     });
   } catch (e) {
@@ -164,79 +245,147 @@ ${email ? `<p style="margin:0 0 20px"><a href="${link}" style="display:inline-bl
     return res.status(502).json({ ok: false, error: 'mail' });
   }
 
-  // confirmare automată pentru client (doar dacă a lăsat e-mail)
+  // confirmare automată pentru client (doar dacă a lăsat e-mail): fără prețuri, cu simularea și cu linkul de programare
   if (email) {
     const brand = d.p === 'brand';
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
 <p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
 <p style="margin:0 0 16px">Am primit cererea ta. ${brand ? 'Revenim în cel mult o zi lucrătoare cu oferta pentru ' + esc(d.o) + '.' : 'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ' + esc(d.o) + '.'}</p>
 ${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o)} pe străzile orașului:</p><img src="cid:mock@mm" width="560" alt="Simulare: logo-ul tău pe cutia scuterului" style="max-width:100%;border-radius:10px;display:block;margin:0 0 8px"><p style="margin:0 0 16px;font-size:12px;color:#7A808C">Simulare orientativă. Macheta finală o facem împreună.</p>` : ''}
-<p style="margin:0 0 16px">Dacă vrei să ne spui ceva până atunci, răspunde direct la acest e-mail.</p>
+<p style="margin:0 0 16px">Dacă vrei să stabilim deja când vorbim, alege până la 3 variante care ți se potrivesc:</p>
+<p style="margin:0 0 16px">${btn(`${SITE}/programare.html?t=${encodeURIComponent(tok)}`, 'alege când vorbim →')}</p>
 <p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong><br>office@motionmedia.ro · motionmedia.ro</p>
 <p style="margin:24px 0 0;font-size:11px;color:#9A9690">Primești acest mesaj pentru că ai completat formularul de pe motionmedia.ro. Cum folosim datele tale: ${SITE}/confidentialitate.html<br>EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p></div>`;
     try {
       await t.sendMail({
         from: { name: FROM_NAME, address: process.env.SMTP_USER }, to: email,
-        subject: brand ? (mock ? `${d.o}, uite-ți brandul în mișcare` : 'Am primit cererea ta — Motion Media') : 'Am primit cererea ta — Motion Media',
+        subject: brand && mock ? `${d.o}, uite-ți brandul în mișcare` : 'Am primit cererea ta — Motion Media',
         html, attachments: mock ? [{ filename: 'simulare-motion-media.jpg', path: mock, cid: 'mock@mm' }] : [],
       });
     } catch (e) { console.error('autoreply failed', e && e.message); }
   }
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, t: tok });
 }
 
-// ---------- pagina de verificare și trimitere ----------
+// ---------- pagini interne (verificare, trimitere, confirmare) ----------
 function page(title, body) {
   return `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
-<style>body{margin:0;background:#EDEAE6;font-family:Arial,Helvetica,sans-serif;color:#0B1626}.w{max-width:680px;margin:0 auto;padding:24px 18px 60px}h1{font-size:26px;letter-spacing:-.5px;margin:8px 0 6px}p.s{color:#5B6270;margin:0 0 22px;font-size:14px}label{display:block;font-size:13px;color:#5B6270;margin:18px 0 6px}input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #9AA0AA;border-radius:10px;background:#fff;color:#0B1626}textarea{min-height:110px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{font:inherit;font-weight:bold;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #0B1626;cursor:pointer}.go{background:#CAD49A;border-color:#CAD49A}.pv{background:transparent}.box{background:#fff;border-radius:14px;padding:20px;margin-top:10px}.ok{background:#0B1626;color:#EDEAE6;border-radius:14px;padding:24px}.warn{background:#FFF4D6;border-radius:10px;padding:12px 14px;font-size:14px}</style></head><body><div class="w">${body}</div></body></html>`;
+<style>body{margin:0;background:#EDEAE6;font-family:Arial,Helvetica,sans-serif;color:#0B1626}.w{max-width:680px;margin:0 auto;padding:24px 18px 60px}h1{font-size:26px;letter-spacing:-.5px;margin:8px 0 6px}p.s{color:#5B6270;margin:0 0 22px;font-size:14px}label{display:block;font-size:13px;color:#5B6270;margin:18px 0 6px}input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #9AA0AA;border-radius:10px;background:#fff;color:#0B1626}textarea{min-height:110px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}button{font:inherit;font-weight:bold;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #0B1626;cursor:pointer}.go{background:#CAD49A;border-color:#CAD49A}.pv{background:transparent}.box{background:#fff;border-radius:14px;padding:20px;margin-top:10px;overflow:auto}.ok{background:#0B1626;color:#EDEAE6;border-radius:14px;padding:24px}.warn{background:#FFF4D6;border-radius:10px;padding:12px 14px;font-size:14px}</style></head><body><div class="w">${body}</div></body></html>`;
 }
+const html = (res, code, title, body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); return res.status(code).send(page(title, body)); };
+const BAD = '<h1>Linkul nu mai este valabil</h1><p class="s">Linkul a expirat sau a fost modificat. Ia datele din e-mailul cererii și scrie-i clientului direct.</p>';
 
 async function handleReview(req, res) {
   const q = req.method === 'POST' ? (req.body || {}) : (req.query || {});
+  const m = (req.query && req.query.m) === 'invite' || q.m === 'invite' ? 'invite' : 'offer';
   const d = verify(q.t);
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  if (!d) return res.status(403).send(page('Link invalid', '<h1>Linkul nu mai este valabil</h1><p class="s">Linkul a expirat sau a fost modificat. Ia datele din e-mailul cererii și trimite oferta manual.</p>'));
+  if (!d) return html(res, 403, 'Link invalid', BAD);
+  if (m === 'offer' && d.p !== 'brand') return html(res, 400, 'Indisponibil', '<h1>Pentru flote trimitem invitația la discuție, nu ofertă.</h1>');
+  const D = m === 'offer' ? DEFAULTS : INVITE_DEFAULTS;
   const ed = {
-    subject: clean(q.subject, 150) || DEFAULTS.subject(d),
-    intro: String(q.intro || DEFAULTS.intro(d)).slice(0, 2000),
+    subject: clean(q.subject, 150) || D.subject(d),
+    intro: String(q.intro || D.intro(d)).slice(0, 2000),
     note: String(q.note || '').slice(0, 2000),
     validity: clean(q.validity, 40) || DEFAULTS.validity(),
   };
+  const body = () => (m === 'offer' ? offerHtml(d, ed) : inviteHtml(d, ed, q.t));
   if (req.method === 'POST' && q.action === 'send') {
-    if (!d.e) return res.status(400).send(page('Fără e-mail', '<h1>Clientul nu a lăsat e-mail</h1>'));
+    if (!d.e) return html(res, 400, 'Fără e-mail', '<h1>Clientul nu a lăsat e-mail</h1>');
     try {
       await transport().sendMail({
         from: { name: 'Laura Paveliu · Motion Media', address: process.env.SMTP_USER }, to: d.e,
-        bcc: process.env.LEAD_TO || process.env.SMTP_USER, subject: ed.subject, html: offerHtml(d, ed),
+        bcc: process.env.LEAD_TO || process.env.SMTP_USER, subject: ed.subject, html: body(),
       });
     } catch (e) {
-      console.error('offer mail failed', e && e.message);
-      return res.status(502).send(page('Eroare', '<h1>Oferta nu a plecat</h1><p class="s">Serverul de e-mail a refuzat mesajul. Încearcă din nou peste câteva minute.</p>'));
+      console.error('review mail failed', e && e.message);
+      return html(res, 502, 'Eroare', '<h1>E-mailul nu a plecat</h1><p class="s">Serverul de e-mail a refuzat mesajul. Încearcă din nou peste câteva minute.</p>');
     }
-    return res.status(200).send(page('Trimis', `<div class="ok"><h1 style="margin:0 0 8px">Oferta a plecat.</h1><p style="margin:0;color:#A9B2C0">Trimisă către ${esc(d.e)}. O copie a ajuns în căsuța office@.</p></div>`));
+    return html(res, 200, 'Trimis', `<div class="ok"><h1 style="margin:0 0 8px">${m === 'offer' ? 'Oferta' : 'Invitația'} a plecat.</h1><p style="margin:0;color:#A9B2C0">Trimisă către ${esc(d.e)}. O copie a ajuns în căsuța office@.</p></div>`);
   }
-  const form = `<h1>Oferta pentru ${esc(d.o)}</h1><p class="s">${esc(d.n)} · ${esc(d.e || d.k)} · ${esc(d.c)} · ${esc(d.s)} scutere${d.st ? ' · start: ' + esc(d.st) : ''}</p>
-<div class="warn">Linkul poate trimite oferta de mai multe ori. Dacă ai trimis-o deja, nu o retrimite.</div>
-<form method="post" action="/api/lead?a=review">
-<input type="hidden" name="t" value="${esc(q.t)}">
+  const extra = m === 'offer'
+    ? `<label>Notă personală (opțional, apare înainte de încheiere)</label><textarea name="note" placeholder="ex.: Pentru o campanie de 3 luni îți putem oferi...">${esc(ed.note)}</textarea><label>Garanția prețurilor</label><input name="validity" value="${esc(ed.validity)}">`
+    : '<p class="s" style="margin-top:14px">Zilele din calendar se calculează automat: următoarele 3 zile lucrătoare de la momentul trimiterii.</p>';
+  const form = `<h1>${m === 'offer' ? 'Oferta' : 'Invitația la discuție'} pentru ${esc(d.o)}</h1><p class="s">${esc(d.n)} · ${esc(d.e || d.k)} · ${esc(d.c)} · ${esc(d.s)} scutere${d.st ? ' · start: ' + esc(d.st) : ''}</p>
+<div class="warn">Linkul poate trimite mesajul de mai multe ori. Dacă l-ai trimis deja, nu-l retrimite.</div>
+<form method="post" action="/api/lead?a=review&m=${m}">
+<input type="hidden" name="t" value="${esc(q.t)}"><input type="hidden" name="m" value="${m}">
 <label>Subiectul e-mailului</label><input name="subject" value="${esc(ed.subject)}">
 <label>Primul paragraf</label><textarea name="intro">${esc(ed.intro)}</textarea>
-<label>Notă personală (opțional, apare înainte de încheiere)</label><textarea name="note" placeholder="ex.: Pentru o campanie de 3 luni îți putem oferi...">${esc(ed.note)}</textarea>
-<label>Valabilitatea ofertei</label><input name="validity" value="${esc(ed.validity)}">
-<div class="row"><button class="pv" name="action" value="preview">actualizează previzualizarea</button>${d.e ? '<button class="go" name="action" value="send">trimite oferta clientului →</button>' : ''}</div>
+${extra}
+<div class="row"><button class="pv" name="action" value="preview">actualizează previzualizarea</button>${d.e ? `<button class="go" name="action" value="send">trimite ${m === 'offer' ? 'oferta' : 'invitația'} clientului →</button>` : ''}</div>
 </form>
-<label>Previzualizare</label><div class="box">${offerHtml(d, ed)}</div>`;
-  return res.status(200).send(page('Verifică oferta', form));
+<p class="s">Vrei celălalt mesaj? <a href="/api/lead?a=review&m=${m === 'offer' ? 'invite' : 'offer'}&t=${encodeURIComponent(q.t)}">${m === 'offer' ? 'ciorna invitației la discuție' : (d.p === 'brand' ? 'ciorna ofertei' : '')}</a></p>
+<label>Previzualizare</label><div class="box">${body()}</div>`;
+  return html(res, 200, 'Verifică', form);
+}
+
+// clientul trimite variantele alese în calendar
+async function handleSlots(req, res) {
+  let b; try { b = req.body; } catch (e) { b = null; }
+  if (!b || typeof b !== 'object') return res.status(400).json({ ok: false });
+  const d = verify(b.t);
+  if (!d) return res.status(403).json({ ok: false, error: 'token' });
+  const slots = Array.isArray(b.slots) ? [...new Set(b.slots)].slice(0, 3) : [];
+  if (!slots.length || !slots.every(validSlot) || new Set(slots.map((x) => x.slice(0, 10))).size !== slots.length) return res.status(400).json({ ok: false, error: 'slots' });
+  const mode = b.mode === 'video' ? 'video' : 'telefon';
+  const note = String(b.note || '').slice(0, 600);
+  slots.sort();
+  const confirm = (s) => `${SITE}/api/lead?a=confirm&t=${encodeURIComponent(sign({ ...d, sl: s, md: mode, ts: Date.now() }))}`;
+  try {
+    await transport().sendMail({
+      from: { name: 'Formular motionmedia.ro', address: process.env.SMTP_USER }, to: process.env.LEAD_TO || process.env.SMTP_USER,
+      replyTo: d.e || undefined, subject: `[PROGRAMARE] ${d.o} — ${slots.length === 1 ? '1 variantă' : slots.length + ' variante'}`,
+      html: `<div style="font-family:Arial,sans-serif;color:#0B1626"><h2 style="margin:0 0 6px">[PROGRAMARE] ${esc(d.o)}</h2><p style="margin:0 0 16px;color:#5B6270">${esc(d.n)} · ${esc(d.e || d.k)} · discuție ${mode === 'video' ? 'video' : 'telefonică'}</p>
+<p style="margin:0 0 8px"><strong>Variantele propuse (ora României).</strong> Apasă pe cea care ți se potrivește: se deschide pagina de confirmare, iar clientul primește invitația în calendar.</p>
+<p>${slots.map((s) => btn(confirm(s), esc(slotLabel(s)))).join('<br>')}</p>${note ? `<p style="margin:16px 0 0"><strong>Nota clientului:</strong> ${esc(note)}</p>` : ''}</div>`,
+    });
+  } catch (e) { console.error('slots mail failed', e && e.message); return res.status(502).json({ ok: false, error: 'mail' }); }
+  if (d.e) {
+    try {
+      await transport().sendMail({
+        from: { name: FROM_NAME, address: process.env.SMTP_USER }, to: d.e, subject: 'Am primit variantele tale — Motion Media',
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>Mulțumim! Am primit variantele tale pentru discuție:</p><ul>${slots.map((s) => `<li>${esc(slotLabel(s))}</li>`).join('')}</ul><p>Îți confirmăm una dintre ele în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar.</p><p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong></p>${LEGAL}</div>`,
+      });
+    } catch (e) { console.error('slots ack failed', e && e.message); }
+  }
+  return res.status(200).json({ ok: true });
+}
+
+// Laura confirmă intervalul -> clientul primește invitația (.ics)
+async function handleConfirm(req, res) {
+  const q = req.method === 'POST' ? (req.body || {}) : (req.query || {});
+  const d = verify(q.t);
+  if (!d || !d.sl) return html(res, 403, 'Link invalid', BAD);
+  const label = slotLabel(d.sl);
+  const details = String(q.details || (d.md === 'video' ? '' : `Te sunăm noi la ${d.k}.`)).slice(0, 500);
+  const msg = String(q.msg || `Ne auzim ${label}. Am atașat invitația, ca să o ai în calendar.`).slice(0, 1500);
+  if (!d.e) return html(res, 200, 'Doar telefon', `<h1>${esc(label)}</h1><p class="s">Clientul (${esc(d.n)}, ${esc(d.o)}) a lăsat doar telefon: <strong>${esc(d.k)}</strong>. Sună-l să-i confirmi intervalul.</p>`);
+  if (req.method === 'POST' && q.action === 'send') {
+    if (d.md === 'video' && !/^https?:\/\//.test(details.trim())) return html(res, 400, 'Lipsește linkul', '<h1>Adaugă linkul de video</h1><p class="s">Pentru o discuție video, pune în câmpul „Detalii” linkul de Google Meet. Întoarce-te și completează-l.</p>');
+    try {
+      await transport().sendMail({
+        from: { name: 'Laura Paveliu · Motion Media', address: process.env.SMTP_USER }, to: d.e, bcc: process.env.LEAD_TO || process.env.SMTP_USER,
+        subject: `Confirmat: Motion Media × ${d.o}, ${label}`,
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>${esc(msg).replace(/\n/g, '<br>')}</p><p style="background:#EDEAE6;border-radius:10px;padding:14px 16px"><strong>${esc(label)}</strong> (ora României), 30 de minute<br>${d.md === 'video' ? 'Discuție video' : 'Discuție telefonică'}${details ? '<br>' + esc(details) : ''}</p>${SIGN}${LEGAL}</div>`,
+        icalEvent: { filename: 'motion-media.ics', method: 'PUBLISH', content: ics(d, d.sl, d.md, details) },
+      });
+    } catch (e) { console.error('confirm mail failed', e && e.message); return html(res, 502, 'Eroare', '<h1>Confirmarea nu a plecat</h1><p class="s">Încearcă din nou peste câteva minute.</p>'); }
+    return html(res, 200, 'Confirmat', `<div class="ok"><h1 style="margin:0 0 8px">Confirmat.</h1><p style="margin:0;color:#A9B2C0">${esc(d.e)} a primit invitația pentru ${esc(label)}. Adaug-o și în calendarul tău din fișierul atașat copiei de pe office@.</p></div>`);
+  }
+  return html(res, 200, 'Confirmă discuția', `<h1>${esc(label)}</h1><p class="s">${esc(d.n)} · ${esc(d.o)} · ${esc(d.e)} · discuție ${d.md === 'video' ? 'video' : 'telefonică'}</p>
+<form method="post" action="/api/lead?a=confirm"><input type="hidden" name="t" value="${esc(q.t)}">
+<label>Mesajul către client</label><textarea name="msg">${esc(msg)}</textarea>
+<label>Detalii ${d.md === 'video' ? '(obligatoriu: linkul de Google Meet)' : '(cine pe cine sună)'}</label><input name="details" value="${esc(details)}" placeholder="${d.md === 'video' ? 'https://meet.google.com/...' : ''}">
+<div class="row"><button class="go" name="action" value="send">confirmă și trimite invitația →</button></div></form>`);
 }
 
 module.exports = async (req, res) => {
   const a = (req.query && req.query.a) || '';
   if (a === 'review') return handleReview(req, res);
-  if (req.method === 'POST') return handleLead(req, res);
+  if (a === 'slots' && req.method === 'POST') return handleSlots(req, res);
+  if (a === 'confirm') return handleConfirm(req, res);
+  if (!a && req.method === 'POST') return handleLead(req, res);
   res.setHeader('Allow', 'POST');
   return res.status(405).json({ ok: false });
 };
-module.exports.offerHtml = offerHtml;
-module.exports.sign = sign;
-module.exports.verify = verify;
+module.exports._t = { offerHtml, inviteHtml, sign, verify, validSlot, localToUTC, nextWorkdays, ics };

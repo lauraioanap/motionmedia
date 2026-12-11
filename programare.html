@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1626"><meta name="robots" content="noindex"><link rel="icon" href="img/icon.png">
+<title>Alege când vorbim — Motion Media</title>
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url('fonts/inter-tight.woff2') format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#EDEAE6;color:#0B1626;font-family:'Inter Tight',Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#0B1626;padding:18px clamp(20px,5vw,64px)}header img{width:100px;display:block}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,6vw,56px) 20px 64px;display:flex;flex-direction:column;gap:22px}
+[hidden]{display:none!important}
+.k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5B6270}
+h1{font-weight:500;letter-spacing:-.04em;font-size:clamp(34px,9vw,58px);line-height:1;margin:0}
+h1 em,.em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lead{margin:0;font-size:17px;line-height:1.5;font-weight:300;color:#3b4352}
+.q{font-size:14px;color:#5B6270;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0B1626;background:transparent;color:#0B1626;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip.on{background:#0B1626;color:#EDEAE6}
+.chip:disabled{opacity:.3;cursor:default}
+.cal{background:#fff;border-radius:16px;padding:16px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calh b{font-weight:500;font-size:17px}
+.nav{font:inherit;width:44px;height:44px;border-radius:999px;border:1px solid #d9d4cd;background:#fff;cursor:pointer;font-size:18px}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dow{font-size:11px;text-align:center;color:#7A808C;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:4px 0}
+.day{font:inherit;min-height:52px;border-radius:12px;border:1px solid #e2ded8;background:#fff;color:#0B1626;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;-webkit-tap-highlight-color:transparent}
+.day small{font-size:10px;color:#7A808C}
+.day:disabled{background:#f4f2ee;color:#b9b4ad;cursor:default;border-color:#f4f2ee}
+.day.cur{border:2px solid #0B1626}
+.day.has{background:#CAD49A;border-color:#CAD49A}
+.day.has::after{content:'✓';position:absolute;top:3px;right:6px;font-size:10px}
+.times{margin-top:14px}
+.times p{margin:0 0 10px;font-size:15px}
+.sel{display:flex;flex-direction:column;gap:8px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0B1626;color:#EDEAE6;border-radius:12px;padding:10px 10px 10px 16px;font-size:15px}
+.it button{font:inherit;background:transparent;color:#A9B2C0;border:0;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}
+.empty{font-size:14px;color:#7A808C;font-style:italic}
+textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;border:1px solid #9AA0AA;border-radius:12px;background:#fff;color:#0B1626}
+.send{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0B1626;background:#CAD49A;border:0;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:52px;width:100%}
+@media(min-width:640px){.send{width:auto;align-self:flex-start}}
+.send:disabled{opacity:.5;cursor:default}
+.err{color:#B3261E;font-size:14px;margin:0}
+.ok{background:#0B1626;color:#EDEAE6;border-radius:16px;padding:28px}
+.ok h2{margin:0 0 10px;font-weight:500;letter-spacing:-.04em;font-size:38px}.ok h2 em{color:#CAD49A}
+.ok p{margin:0;color:#A9B2C0;line-height:1.5}
+.small{font-size:12.5px;color:#7A808C;line-height:1.5}.small a,.lead a{color:#0B1626}
+</style></head><body>
+<header><a href="./"><img src="img/logo.png" alt="Motion Media"></a></header>
+<main>
+<div id="nok" hidden><span class="k">Programare</span><h1>Linkul nu <em>funcționează.</em></h1><p class="lead">Folosește linkul din e-mailul primit de la noi sau <a href="./#contact">completează formularul</a>.</p></div>
+<div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
+ <span class="k">Programare · ora României</span>
+ <h1>Hai să vorbim <em>15 minute.</em></h1>
+ <p class="lead" id="hello"></p>
+ <div><p class="q">Cum preferi să vorbim?</p><div class="chips" id="mode"><button type="button" class="chip on" data-v="telefon">la telefon</button><button type="button" class="chip" data-v="video">video, pe Google Meet</button></div></div>
+ <div class="cal" aria-label="Calendar">
+  <div class="calh"><button type="button" class="nav" id="prev" aria-label="Săptămâna anterioară">←</button><b id="range"></b><button type="button" class="nav" id="next" aria-label="Săptămâna următoare">→</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="times" id="times" hidden><p id="tday"></p><div class="chips" id="tchips"></div></div>
+ </div>
+ <div><p class="q">Variantele tale <span id="cnt">(0 din 3)</span></p><div class="sel" id="sel"></div></div>
+ <div><p class="q">Vrei să ne spui ceva înainte? (opțional)</p><textarea id="note" maxlength="600" placeholder="ex.: Mă interesează în special zona de nord a orașului."></textarea></div>
+ <p class="err" id="err" hidden></p>
+ <button class="send" id="send" disabled>trimite variantele →</button>
+ <p class="small">Alege până la 3 variante, în zile diferite. Îți confirmăm una dintre ele în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+</div>
+<div id="done" class="ok" hidden><h2>ai prins <em>verde.</em></h2><p id="donep"></p></div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),T=qs.get('t');
+let lead=null;try{lead=JSON.parse(atob(T.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));}catch(e){}
+if(!T||!lead||!lead.n){$('nok').hidden=false;return;}
+$('app').hidden=false;
+const first=(lead.n||'').split(' ')[0];
+$('hello').textContent=(first?'Bună, '+first+'. ':'')+'Alege până la 3 variante, în zile diferite, iar noi îți confirmăm una.';
+const HOL=['01-01','01-02','01-06','01-07','01-24','05-01','06-01','08-15','11-30','12-01','12-25','12-26'];
+const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+const fmt=(o)=>new Intl.DateTimeFormat('ro-RO',Object.assign({timeZone:'UTC'},o));
+const ymdOf=t=>new Date(t).toISOString().slice(0,10);
+// „azi” în ora României
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const today=Date.UTC(+p.year,+p.month-1,+p.day),nowMin=(+p.hour)*60+(+p.minute);
+const isWork=t=>{const d=new Date(t).getUTCDay();return d!==0&&d!==6&&!HOL.includes(ymdOf(t).slice(5))};
+const slotOk=(t,hm)=>{if(!isWork(t)||t<today)return false;if(t>today+60*864e5)return false;if(t===today){const[h,m]=hm.split(':').map(Number);return h*60+m>nowMin+120;}return true};
+const dayHasSlot=t=>TIMES.some(hm=>slotOk(t,hm));
+// săptămâna curentă (luni)
+const wd=new Date(today).getUTCDay(),monday=today-((wd+6)%7)*864e5;
+let week=0,cur=null;const S={mode:'telefon',sel:[]};
+function render(){
+ const start=monday+week*7*864e5,days=[0,1,2,3,4].map(i=>start+i*864e5);
+ $('range').textContent=fmt({day:'numeric',month:'short'}).format(new Date(days[0]))+' – '+fmt({day:'numeric',month:'short'}).format(new Date(days[4]));
+ $('prev').disabled=week<=0;$('next').disabled=week>=8;
+ const dows=['lun','mar','mie','joi','vin'];
+ $('grid').innerHTML=dows.map(d=>'<div class="dow">'+d+'</div>').join('')+days.map(t=>{const y=ymdOf(t),ok=dayHasSlot(t),has=S.sel.some(s=>s.startsWith(y));
+  return '<button type="button" class="day'+(cur===t?' cur':'')+(has?' has':'')+'" data-t="'+t+'"'+(ok?'':' disabled')+' aria-label="'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(t))+'"><span>'+new Date(t).getUTCDate()+'</span><small>'+fmt({month:'short'}).format(new Date(t))+'</small></button>'}).join('');
+ if(cur&&days.includes(cur)){const y=ymdOf(cur);$('times').hidden=false;$('tday').textContent=fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(cur))+' · alege ora:';
+  $('tchips').innerHTML=TIMES.map(hm=>'<button type="button" class="chip'+(S.sel.includes(y+'T'+hm)?' on':'')+'" data-s="'+y+'T'+hm+'"'+(slotOk(cur,hm)?'':' disabled')+'>'+hm+'</button>').join('');}
+ else $('times').hidden=true;
+ $('sel').innerHTML=S.sel.length?S.sel.map(s=>'<div class="it"><span>'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(s.slice(0,10)+'T00:00:00Z'))+', ora '+s.slice(11)+'</span><button type="button" data-rm="'+s+'" aria-label="Șterge varianta">×</button></div>').join(''):'<div class="empty">Alege o zi din calendar, apoi ora.</div>';
+ $('cnt').textContent='('+S.sel.length+' din 3)';$('send').disabled=!S.sel.length;
+}
+function add(s){const y=s.slice(0,10);S.sel=S.sel.filter(x=>!x.startsWith(y));if(S.sel.length>=3){err('Ai deja 3 variante. Șterge una ca să adaugi alta.');return;}S.sel.push(s);S.sel.sort();err('');}
+function err(m){$('err').textContent=m||'';$('err').hidden=!m;}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;cur=+b.dataset.t;render();$('times').scrollIntoView({behavior:'smooth',block:'nearest'});});
+$('tchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const s=b.dataset.s;if(S.sel.includes(s)){S.sel=S.sel.filter(x=>x!==s);}else add(s);render();});
+$('sel').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S.sel=S.sel.filter(x=>x!==b.dataset.rm);err('');render();});
+$('prev').addEventListener('click',()=>{week--;cur=null;render();});$('next').addEventListener('click',()=>{week++;cur=null;render();});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.mode=b.dataset.v;$('mode').querySelectorAll('.chip').forEach(o=>o.classList.toggle('on',o===b));});
+// ora aleasă din e-mail
+const pre=qs.get('s');if(pre&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(pre)){const t=Date.parse(pre.slice(0,10)+'T00:00:00Z');if(TIMES.includes(pre.slice(11))&&slotOk(t,pre.slice(11))){add(pre);cur=t;week=Math.max(0,Math.floor((t-monday)/(7*864e5)));}}
+else{const f=[...Array(10).keys()].map(i=>today+i*864e5).find(dayHasSlot);if(f&&f>=monday+7*864e5)week=1;}
+render();
+$('send').addEventListener('click',async()=>{if(!S.sel.length)return;const b=$('send'),l=b.textContent;b.disabled=true;b.textContent='se trimite…';
+ try{const r=await fetch('/api/lead?a=slots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,slots:S.sel,mode:S.mode,note:$('note').value.trim()})});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+  $('app').hidden=true;$('done').hidden=false;$('donep').textContent='Am primit '+(S.sel.length===1?'varianta ta':'cele '+S.sel.length+' variante')+'. Îți confirmăm una în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar.';window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){b.disabled=false;b.textContent=l;err(String(e.message)==='token'?'Linkul a expirat. Scrie-ne la office@motionmedia.ro și stabilim împreună.':'Nu am putut trimite variantele. Încearcă din nou sau scrie-ne la office@motionmedia.ro.');}
+});
+})();
+</script>
+</body></html>

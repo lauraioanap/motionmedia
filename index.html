@@ -55,6 +55,12 @@
 .mmf-prev canvas{width:100%;height:auto;border-radius:10px;display:block;background:#EDEAE6}
 .mmf-prev figcaption{font-size:13px;color:#5B6270}
 .mmf-link{background:none;border:0;padding:0 0 0 6px;font:inherit;font-size:13px;color:#0B1626;text-decoration:underline;cursor:pointer;min-height:32px}
+.mmf-ok{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mmf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mmf-cb{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#1d2533;cursor:pointer;padding:8px 0;min-height:44px;box-sizing:border-box}
+.mmf-cb input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:#0B1626;cursor:pointer}
+.mmf-cb a{color:#0B1626}
+.mmf-cb.bad span{color:#B3261E}
 .mmf-err{margin:0;font-size:14px;color:#B3261E}
 .mmf-send{align-self:stretch;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0B1626;background:#CAD49A;border:0;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:52px}
 @media(min-width:640px){.mmf-send{align-self:flex-start}}
@@ -65,6 +71,7 @@
 .mmf-sentt{font-weight:500;letter-spacing:-.045em;font-size:clamp(32px,8vw,44px)}
 .mmf-sentt em{color:#CAD49A}
 .mmf-sentbox p{margin:0;font-size:15px;line-height:1.5;color:#A9B2C0}
+.mmf-cal{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:48px;padding:0 22px;border-radius:999px;background:#CAD49A;color:#0B1626!important;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .mmf-sentbox img{width:100%;border-radius:10px;display:block}
 .mm-legalfoot{font-size:12px;line-height:1.6;color:#7A808C;margin-top:-20px}.mm-legalfoot a{color:#5B6270}</style>
 </head><body>
@@ -163,17 +170,22 @@
    <label class="mmf-drop" id="mmf-drop"><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span id="mmf-dropt">alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB</span></label>
    <figure class="mmf-prev" id="mmf-prev" hidden><canvas id="mmf-cv" width="1640" height="1000" aria-label="Simulare: logo-ul tău pe cutia scuterului"></canvas><figcaption>Simulare orientativă. Macheta finală o facem împreună. <button type="button" id="mmf-rm" class="mmf-link">șterge logo-ul</button></figcaption></figure>
   </div>
+  <fieldset class="mmf-ok"><legend class="mmf-sr">Acorduri obligatorii</legend>
+   <label class="mmf-cb"><input type="checkbox" name="okTerms" id="ok-terms"><span>Am citit și accept <a href="termeni.html" target="_blank" rel="noopener">Termenii și condițiile</a>. *</span></label>
+   <label class="mmf-cb"><input type="checkbox" name="okPrivacy" id="ok-privacy"><span>Am citit <a href="confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a> și înțeleg cum sunt folosite datele mele. *</span></label>
+   <label class="mmf-cb"><input type="checkbox" name="okContact" id="ok-contact"><span>Sunt de acord să fiu contactat de Motion Media în legătură cu această cerere. *</span></label>
+  </fieldset>
   <p id="ferr" class="mmf-err" role="alert" hidden></p>
   <button type="submit" id="send" class="mmf-send">vreau să ne auzim pentru ofertă →</button>
-  <p class="mmf-legal">Trimițând formularul, ne transmiți datele de mai sus ca să te contactăm în legătură cu cererea ta. Află cum le folosim în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+  <p class="mmf-legal">Câmpurile marcate cu * sunt obligatorii.</p>
  </form>
- <div id="sent" class="mmf-sent" hidden><div class="mmf-sentbox"><div class="mmf-sentt">ai prins <em>verde.</em></div><p id="sent-p"></p><img id="sent-img" alt="Simularea cu logo-ul tău pe cutia scuterului" hidden></div></div>
+ <div id="sent" class="mmf-sent" hidden><div class="mmf-sentbox"><div class="mmf-sentt">ai prins <em>verde.</em></div><p id="sent-p"></p><a id="sent-cal" class="mmf-cal" hidden>alege deja când vorbim →</a><img id="sent-img" alt="Simularea cu logo-ul tău pe cutia scuterului" hidden></div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #0B1626; padding-top: 24px; margin-top: 24px">
 <span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: 24px">reclama ta poate fi <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">aici.</span></span>
 <span style="font-size: 14px; color: #5B6270"><a href="mailto:office@motionmedia.ro" style="text-decoration:none">office@motionmedia.ro</a> · București</span>
 </div>
-<div class="mm-legalfoot">Site operat de <strong>EVN CREACTIV SOLUTIONS SRL</strong> · CUI 48725895 · Nr. Reg. Com. J2023016418405 · Sediu: Intr. Gheorghe Simionescu nr. 19, Sector 1, București · <a href="confidentialitate.html">Politica de confidențialitate</a>
+<div class="mm-legalfoot">Site operat de <strong>EVN CREACTIV SOLUTIONS SRL</strong> · CUI 48725895 · Nr. Reg. Com. J2023016418405 · Sediu: Intr. Gheorghe Simionescu nr. 19, Sector 1, București · <a href="confidentialitate.html">Politica de confidențialitate</a> · <a href="termeni.html">Termeni și condiții</a>
 </div>
 </div>
 <nav aria-label="Secțiuni" style="flex: 1 1 220px; min-width: 200px; box-sizing: border-box; padding: clamp(32px, 6vw, 96px) 48px; display: flex; flex-direction: column; gap: 2px"><a href="#start" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>01&nbsp;&nbsp;start</span></a><a href="#oras" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>02&nbsp;&nbsp;orașul</span></a><a href="#idee" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>03&nbsp;&nbsp;ideea</span></a><a href="#vizual" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>04&nbsp;&nbsp;unde stă</span></a><a href="#pasi" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>05&nbsp;&nbsp;cum începi</span></a><a href="#contact" aria-current="true" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #0B1626; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: #CAD49A; border: 1px solid #CAD49A"></span><span>06&nbsp;&nbsp;contact</span></a></nav>
@@ -214,6 +226,7 @@ function setProfile(p){
 }
 document.querySelectorAll('.mmf-card').forEach(c=>c.addEventListener('click',()=>setProfile(c.dataset.p)));
 $('mmf-back').addEventListener('click',()=>{F.hidden=true;$('mmf-s1').hidden=false;prog(1);err('');$('mmf').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelectorAll('#mmf .mmf-cb input').forEach(i=>i.addEventListener('change',()=>i.closest('.mmf-cb').classList.remove('bad')));
 function err(m,el){E.innerHTML=m||'';E.hidden=!m;F.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){el.setAttribute('aria-invalid','true');el.focus();}}
 
 /* ---------- mockup ---------- */
@@ -271,15 +284,17 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
  const c=v('contact');if(!isMail(c)&&!isPhone(c))return err('Lasă-ne un număr de telefon sau o adresă de e-mail validă.',$('f-contact'));
  if(S.city==='alt'&&!v('cityOther'))return err('În ce oraș?',$('f-city'));
  if(!S.scooters)return err('Alege, te rog, numărul de scutere.');
+ const oks=['ok-terms','ok-privacy','ok-contact'];F.querySelectorAll('.mmf-cb').forEach(l=>l.classList.remove('bad'));
+ const miss=oks.filter(i=>!$(i).checked);if(miss.length){miss.forEach(i=>$(i).closest('.mmf-cb').classList.add('bad'));$(miss[0]).focus();return err('Bifează, te rog, cele trei acorduri obligatorii ca să putem trimite cererea.');}
  const data={profile:S.p,name:v('name'),org:v('org'),contact:c,city:S.city==='alt'?v('cityOther'):'București',scooters:S.scooters,start:S.p==='brand'?S.start:'',
-  logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:''};
+  logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:'',consents:{terms:true,privacy:true,contact:true,termsVersion:'2026-12-11',privacyVersion:'2026-12-11'}};
  const lbl=B.textContent;B.disabled=true;B.textContent='se trimite…';
  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
   F.hidden=true;$('mmf').querySelector('.mmf-prog').hidden=true;$('sent').hidden=false;
   let m=S.p==='brand'?'Revenim în cel mult o zi lucrătoare cu oferta potrivită pentru tine.':'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ta.';
   if(data.mockup){m+=isMail(c)?' Simularea cu logo-ul tău ți-am trimis-o și pe e-mail.':' Păstrează simularea de mai jos, o discutăm împreună.';$('sent-img').src=data.mockup;$('sent-img').hidden=false;}
-  $('sent-p').textContent=m;$('sent').scrollIntoView({behavior:'smooth',block:'start'});
+  $('sent-p').textContent=m;if(j.t){const a=$('sent-cal');a.href='programare.html?t='+encodeURIComponent(j.t);a.hidden=false;}$('sent').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){B.disabled=false;B.textContent=lbl;
   const body='Profil: '+(S.p==='brand'?'brand':'flotă')+'\nNume: '+data.name+'\n'+(S.p==='brand'?'Brand':'Firmă')+': '+data.org+'\nContact: '+c+'\nOraș: '+data.city+'\nScutere: '+data.scooters+(data.start?'\nStart: '+data.start:'');
   err('Nu am putut trimite formularul. Încearcă din nou sau <a href="mailto:office@motionmedia.ro?subject='+encodeURIComponent('Cerere de pe motionmedia.ro — '+data.org)+'&body='+encodeURIComponent(body)+'">scrie-ne direct pe e-mail</a>.');}

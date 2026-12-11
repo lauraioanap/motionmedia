@@ -26,4 +26,7 @@ Apoi **Redeploy**.
 2. Trebuie să sosească: (a) pe office@ cererea `[BRAND] ...` cu simularea și ciorna ofertei; (b) pe e-mailul de test, confirmarea cu simularea.
 3. Din e-mailul de pe office@ apasă „Verifică și trimite oferta”, modifică textul, trimite. Oferta pleacă la client, cu o copie (BCC) pe office@.
 
+4. Din același e-mail apasă „Ciorna invitației la discuție” → trimite. Pe e-mailul de test deschide invitația, apasă o oră, alege încă 2 variante în calendar și trimite.
+5. Pe office@ sosește `[PROGRAMARE] ...`. Apasă pe o variantă → confirmă (la video, pune linkul de Google Meet). Clientul primește invitația cu fișier de calendar (.ics).
+
 Fără variabilele de mediu, formularul afișează eroarea „Nu am putut trimite formularul”, cu link de e-mail.
