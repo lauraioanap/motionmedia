@@ -114,7 +114,7 @@ function verify(tok) {
 // ---------- oferta (ciornă editabilă) ----------
 const DEFAULTS = {
   subject: (d) => `Oferta Motion Media pentru ${d.o}`,
-  intro: (d) => `Îți mulțumim pentru interesul față de Motion Media. Mai jos găsești oferta pentru campania ${d.o} pe cutiile scuterelor de livrare din ${d.c}.`,
+  intro: (d) => `Îți mulțumim pentru interesul față de Motion Media. Mai jos găsești oferta pentru campania ${d.o} pe scuterele de livrare din ${d.c}.`,
   note: () => '',
   validity: () => '30 de zile',
 };
@@ -139,7 +139,7 @@ function offerHtml(d, ed) {
 ${example}
 <p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">Ce primești</p>
 <ul style="margin:0 0 16px;padding-left:20px">
-<li>Reclama ta pe cutiile scuterelor, la nivelul ochilor, în tot traficul orașului.</li>
+<li>Reclama ta, cutreierând străzile aglomerate ale orașului: greu de ignorat.</li>
 <li>Raport GPS cu traseele reale ale scuterelor pe durata campaniei.</li>
 <li>Macheta grafică, pe care o aprobi tu înainte de producție.</li>
 </ul>
