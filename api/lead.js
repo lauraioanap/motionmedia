@@ -83,7 +83,7 @@ function ics(d, slot, mode, details) {
     'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Discuție Motion Media', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 const btn = (href, label, alt) => `<a href="${href}" style="display:inline-block;background:${alt ? '#ffffff' : '#CAD49A'};color:#0B1626;border:1px solid ${alt ? '#0B1626' : '#CAD49A'};padding:12px 20px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
-const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Director General · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
+const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Managing Director · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
 const LEGAL = '<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>';
 
 function transport() {
@@ -160,8 +160,8 @@ ${SIGN}${LEGAL}
 const INVITE_DEFAULTS = {
   subject: (d) => `Hai să vorbim 15 minute despre ${d.o}`,
   intro: (d) => d.p === 'brand'
-    ? `Îți mulțumim pentru interesul față de Motion Media. Ca să-ți pregătim o ofertă pe măsura campaniei ${d.o}, hai să vorbim 15 minute despre zone, perioadă și obiective.`
-    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim 15 minute despre zonele în care lucrați și despre cutiile curierilor.`,
+    ? `Îți mulțumim pentru interesul față de Motion Media. Ca să-ți pregătim o ofertă pe măsura campaniei ${d.o}, hai să vorbim la telefon 15 minute despre zone, perioadă și obiective.`
+    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim la telefon 15 minute despre zonele în care lucrați și despre cutiile curierilor.`,
 };
 function inviteHtml(d, ed, tok) {
   const days = nextWorkdays(3);
@@ -283,7 +283,7 @@ async function gcalEvent(d, slot, mode, details) {
   const st = localToUTC(slot.slice(0, 10), slot.slice(11)), en = new Date(st.getTime() + 30 * 60e3);
   const body = {
     summary: `Motion Media × ${d.o}`,
-    description: `${mode === 'video' ? 'Discuție video (Google Meet)' : 'Discuție telefonică'} cu ${d.n} (${d.o}).\nContact: ${d.k}\nScutere: ${d.s} · Oraș: ${d.c}${details ? '\n' + details : ''}`,
+    description: `${mode === 'video' ? 'Discuție video (Google Meet)' : 'Discuție telefonică'} cu ${d.n} (${d.o}).\nContact: ${d.k}${d.ph && d.ph !== d.k ? ' · tel. ' + d.ph : ''}\nScutere: ${d.s} · Oraș: ${d.c}${details ? '\n' + details : ''}`,
     start: { dateTime: st.toISOString(), timeZone: TZ }, end: { dateTime: en.toISOString(), timeZone: TZ },
     attendees: d.e ? [{ email: d.e, displayName: d.n }] : [],
     reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }] },
@@ -367,14 +367,16 @@ async function handleSlots(req, res) {
   const slots = Array.isArray(b.slots) ? [...new Set(b.slots)].slice(0, 3) : [];
   if (!slots.length || !slots.every(validSlot) || new Set(slots.map((x) => x.slice(0, 10))).size !== slots.length) return res.status(400).json({ ok: false, error: 'slots' });
   const mode = b.mode === 'video' ? 'video' : 'telefon';
+  const ph = isPhone(d.k) ? d.k : clean(b.phone, 30);
+  if (mode === 'telefon' && !isPhone(ph)) return res.status(400).json({ ok: false, error: 'phone' });
   const note = String(b.note || '').slice(0, 600);
   slots.sort();
-  const confirm = (s) => `${SITE}/api/lead?a=confirm&t=${encodeURIComponent(sign({ ...d, sl: s, md: mode, ts: Date.now() }))}`;
+  const confirm = (s) => `${SITE}/api/lead?a=confirm&t=${encodeURIComponent(sign({ ...d, ph, sl: s, md: mode, ts: Date.now() }))}`;
   try {
     await transport().sendMail({
       from: { name: 'Formular motionmedia.ro', address: process.env.SMTP_USER }, to: process.env.LEAD_TO || process.env.SMTP_USER,
       replyTo: d.e || undefined, subject: `[PROGRAMARE] ${d.o} — ${slots.length === 1 ? '1 variantă' : slots.length + ' variante'}`,
-      html: `<div style="font-family:Arial,sans-serif;color:#0B1626"><h2 style="margin:0 0 6px">[PROGRAMARE] ${esc(d.o)}</h2><p style="margin:0 0 16px;color:#5B6270">${esc(d.n)} · ${esc(d.e || d.k)} · discuție ${mode === 'video' ? 'video' : 'telefonică'}</p>
+      html: `<div style="font-family:Arial,sans-serif;color:#0B1626"><h2 style="margin:0 0 6px">[PROGRAMARE] ${esc(d.o)}</h2><p style="margin:0 0 16px;color:#5B6270">${esc(d.n)} · ${esc(d.e || d.k)} · ${mode === 'video' ? 'discuție video' : 'apel telefonic la ' + esc(ph)}</p>
 <p style="margin:0 0 8px"><strong>Variantele propuse (ora României).</strong> Apasă pe cea care ți se potrivește: se deschide pagina de confirmare, iar clientul primește invitația în calendar.</p>
 <p>${slots.map((s) => btn(confirm(s), esc(slotLabel(s)))).join('<br>')}</p>${note ? `<p style="margin:16px 0 0"><strong>Nota clientului:</strong> ${esc(note)}</p>` : ''}</div>`,
     });
@@ -396,7 +398,7 @@ async function handleConfirm(req, res) {
   const d = verify(q.t);
   if (!d || !d.sl) return html(res, 403, 'Link invalid', BAD);
   const label = slotLabel(d.sl), auto = GCAL_ON();
-  const details = String(q.details || (d.md === 'video' ? '' : `Te sunăm noi la ${d.k}.`)).slice(0, 500);
+  const details = String(q.details || (d.md === 'video' ? '' : `Te sunăm noi la ${d.ph || d.k}.`)).slice(0, 500);
   const msg = String(q.msg || `Ne auzim ${label}. Invitația îți ajunge și în calendar.`).slice(0, 1500);
   if (req.method === 'POST' && q.action === 'send') {
     let meet = '', calLink = '';
@@ -412,7 +414,7 @@ async function handleConfirm(req, res) {
         await transport().sendMail({
           from: { name: 'Laura Paveliu · Motion Media', address: process.env.SMTP_USER }, to: d.e, bcc: auto ? undefined : (process.env.LEAD_TO || process.env.SMTP_USER),
           subject: `Confirmat: Motion Media × ${d.o}, ${label}`,
-          html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>${esc(msg).replace(/\n/g, '<br>')}</p><p style="background:#EDEAE6;border-radius:10px;padding:14px 16px"><strong>${esc(label)}</strong> (ora României), 30 de minute<br>${d.md === 'video' ? 'Discuție video' : 'Discuție telefonică'}${where ? '<br>' + (/^https?:\/\//.test(where) ? `<a href="${esc(where)}">${esc(where)}</a>` : esc(where)) : ''}</p>${SIGN}${LEGAL}</div>`,
+          html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>${esc(msg).replace(/\n/g, '<br>')}</p><p style="background:#EDEAE6;border-radius:10px;padding:14px 16px"><strong>${esc(label)}</strong> (ora României), 30 de minute<br>${d.md === 'video' ? 'Discuție video' : 'Apel telefonic'}${where ? '<br>' + (/^https?:\/\//.test(where) ? `<a href="${esc(where)}">${esc(where)}</a>` : esc(where)) : ''}</p>${SIGN}${LEGAL}</div>`,
           icalEvent: auto ? undefined : { filename: 'motion-media.ics', method: 'PUBLISH', content: ics(d, d.sl, d.md, where) },
         });
       } catch (e) { console.error('confirm mail failed', e && e.message); }
