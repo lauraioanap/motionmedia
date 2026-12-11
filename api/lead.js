@@ -135,6 +135,7 @@ function offerHtml(d, ed) {
 <p style="margin:0 0 16px">${esc(ed.intro).replace(/\n/g, '<br>')}</p>
 <p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">Pachete · preț pe scuter, pe lună</p>
 <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 16px">${rows}</table>
+<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#5B6270">Pachetele sunt niveluri de prezență în oraș: <strong>Around the City</strong>, brandul tău începe să apară prin oraș; <strong>Haven't We Met Before?</strong>, oamenii încep să-l recunoască; <strong>Professional Wanderer</strong>, e mereu pe drum, în fiecare cartier; <strong>I'm Everywhere</strong>, e peste tot.</p>
 ${example}
 <p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">Ce primești</p>
 <ul style="margin:0 0 16px;padding-left:20px">
