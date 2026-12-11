@@ -114,7 +114,7 @@ function verify(tok) {
 // ---------- oferta (ciornă editabilă) ----------
 const DEFAULTS = {
   subject: (d) => `Oferta Motion Media pentru ${d.o}`,
-  intro: (d) => `Îți mulțumim pentru interesul față de Motion Media. Mai jos găsești oferta pentru campania ${d.o} pe scuterele de livrare din ${d.c}.`,
+  intro: (d) => `Mulțumim pentru interes! Mai jos e oferta pentru ${d.o} în ${d.c}.`,
   note: () => '',
   validity: () => '30 de zile',
 };
@@ -124,35 +124,24 @@ function offerHtml(d, ed) {
   const rows = PACKAGES.map((p) => {
     const on = sel && p.range === sel.range;
     const st = on ? 'background:#0B1626;color:#EDEAE6;font-weight:600' : 'color:#0B1626';
-    return `<tr><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${esc(p.name)}${on ? ' · ales de tine' : ''}</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${p.range} scutere</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;text-align:right;${st}">${eur(p.price)}</td></tr>`;
+    return `<tr><td style="padding:8px 10px;border-bottom:1px solid #E2DED8;${st}">${esc(p.name)}</td><td style="padding:8px 10px;border-bottom:1px solid #E2DED8;${st}">${p.range}</td><td style="padding:8px 10px;border-bottom:1px solid #E2DED8;text-align:right;${st}">${eur(p.price)}</td></tr>`;
   }).join('');
   const example = sel
-    ? `<p style="margin:0 0 16px">Exemplu pentru pachetul ales: <strong>${sel.min} scutere × ${eur(sel.price)} = ${eur(sel.min * sel.price)} pe lună</strong>, plus TVA.</p>`
-    : `<p style="margin:0 0 16px">Alegem împreună pachetul potrivit, în funcție de zonele și de perioada campaniei.</p>`;
-  const note = ed.note ? `<p style="margin:0 0 16px">${esc(ed.note).replace(/\n/g, '<br>')}</p>` : '';
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
-<p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
-<p style="margin:0 0 16px">${esc(ed.intro).replace(/\n/g, '<br>')}</p>
-<p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">Pachete · preț pe scuter, pe lună</p>
-<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 16px">${rows}</table>
-<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#5B6270">Pachetele sunt niveluri de prezență în oraș: <strong>Around the City</strong>, brandul tău începe să apară prin oraș; <strong>Haven't We Met Before?</strong>, oamenii încep să-l recunoască; <strong>Professional Wanderer</strong>, e mereu pe drum, în fiecare cartier; <strong>I'm Everywhere</strong>, e peste tot.</p>
+    ? `<p style="margin:0 0 12px"><strong>Exemplu:</strong> ${sel.min} scutere × ${eur(sel.price)} = <strong>${eur(sel.min * sel.price)}/lună</strong> + TVA.</p>`
+    : '';
+  const note = ed.note ? `<p style="margin:0 0 12px">${esc(ed.note).replace(/\n/g, '<br>')}</p>` : '';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0B1626;max-width:600px">
+<p style="margin:0 0 12px">Bună, ${esc(firstName(d.n))},</p>
+<p style="margin:0 0 14px">${esc(ed.intro).replace(/\n/g, '<br>')}</p>
+<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px;margin:0 0 8px"><tr><td style="padding:0 10px 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5B6270">Pachet</td><td style="padding:0 10px 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5B6270">Scutere</td><td style="padding:0 10px 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5B6270;text-align:right">Scuter / lună</td></tr>${rows}</table>
+<p style="margin:0 0 14px;font-size:12px;line-height:1.5;color:#5B6270"><em>Niveluri de prezență: Around the City, apari prin oraș · Haven't We Met Before?, oamenii te recunosc · Professional Wanderer, ești mereu pe drum · I'm Everywhere, ești peste tot.</em></p>
 ${example}
-<p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">Ce primești</p>
-<ul style="margin:0 0 16px;padding-left:20px">
-<li>Reclama ta, cutreierând străzile aglomerate ale orașului: greu de ignorat.</li>
-<li>Raport GPS cu traseele reale ale scuterelor pe durata campaniei.</li>
-<li>Macheta grafică, pe care o aprobi tu înainte de producție.</li>
-</ul>
-<p style="margin:24px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5B6270">De știut</p>
-<ul style="margin:0 0 16px;padding-left:20px">
-<li>Producția materialelor: între €35 și €50 pe scuter, o singură dată.</li>
-<li>Exclusivitate pe categoria ta de produse: +20–30% la prețul pachetului.</li>
-<li>Prețurile sunt în euro, fără TVA. Facturăm în lei, la cursul BNR din ziua facturării.</li>
-<li>Prețurile din această ofertă sunt garantate ${esc(ed.validity)} de la data trimiterii, în limita scuterelor disponibile în zonele alese.</li>
-</ul>
+<p style="margin:0 0 12px"><strong>Ce primești:</strong> reclama ta cutreierând străzile aglomerate ale orașului, raport GPS cu traseele reale, macheta aprobată de tine înainte de producție.</p>
+<p style="margin:0 0 12px"><strong>De știut:</strong> producție €35–50/scuter, o singură dată · exclusivitate pe categorie +20–30% · prețuri în euro fără TVA, facturate în lei la cursul BNR · garantate ${esc(ed.validity)}, în limita scuterelor disponibile.</p>
 ${note}
-<p style="margin:0 0 16px">Dacă vrei să mergem mai departe, răspunde la acest e-mail sau sună-ne la ${esc(PHONE)}. Stabilim împreună zonele, perioada și macheta.</p>
-${SIGN}${LEGAL}
+<p style="margin:0 0 12px">Hai să stabilim zonele și perioada: răspunde la acest e-mail sau sună-ne la ${esc(PHONE)}.</p>
+<p style="margin:18px 0 0">Cu drag,<br><strong>Laura Paveliu</strong> · Co-Founder · Motion Media<br><span style="color:#5B6270">${esc(PHONE)} · office@motionmedia.ro · motionmedia.ro</span></p>
+<p style="margin:18px 0 0;font-size:10px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>
 </div>`;
 }
 
