@@ -40,3 +40,12 @@ La confirmarea unei programări, funcția creează evenimentul în calendar, cu 
 4. https://developers.google.com/oauthplayground → rotița din dreapta-sus → „Use your own OAuth credentials” → pune Client ID și secret → la Step 1 scrie scope-ul `https://www.googleapis.com/auth/calendar.events` → Authorize APIs, **logat cu contul în al cărui calendar trebuie să apară întâlnirile** (contul Laurei sau office@) → Step 2: Exchange authorization code for tokens → copiază **Refresh token**.
 5. Vercel → Environment Variables: `GCAL_CLIENT_ID`, `GCAL_CLIENT_SECRET`, `GCAL_REFRESH_TOKEN` (și, opțional, `GCAL_CALENDAR_ID` dacă nu e calendarul principal) → Redeploy.
 6. Test: confirmă o programare de test → evenimentul apare în calendar cu Meet, iar clientul de test primește invitația de la Google.
+
+## 5. Statistici și pixeli (consent.js)
+
+1. Vercel → proiectul motionmedia → **Analytics** → **Enable**. După redeploy, Vercel afișează calea scriptului (`/<cale-unică>/script.js`). Pune `/<cale-unică>` în `consent.js` la `vercelPath`. Nu folosește cookie-uri, deci nu cere banner.
+2. Laura trimite ID-urile: GA4 (`G-…`), Meta Pixel, TikTok Pixel, LinkedIn Partner ID. Se completează în `consent.js`, în obiectul `CFG`. Un câmp gol = instrumentul nu se încarcă.
+3. Bannerul de cookie-uri apare automat doar când există cel puțin un ID de analiză sau marketing. Refuz și Accept au aceeași formă (Legea 506/2004, modificată în noiembrie 2026). Pixelii se încarcă numai după acord.
+4. Formularul trimis declanșează `generate_lead` (GA4), `Lead` (Meta) și `SubmitForm` (TikTok). Pentru LinkedIn, conversia se creează în Campaign Manager ca „page load” pe o pagină de mulțumire sau ca eveniment, separat.
+5. Test: deschide `/?cookie-preview` ca să vezi bannerul chiar fără ID-uri.
+6. Politica de confidențialitate (secțiunea 12) descrie deja aceste instrumente; publică-le împreună cu ID-urile.
