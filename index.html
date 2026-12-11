@@ -171,8 +171,7 @@
    <figure class="mmf-prev" id="mmf-prev" hidden><canvas id="mmf-cv" width="1640" height="1000" aria-label="Simulare: logo-ul tău pe cutia scuterului"></canvas><figcaption>Simulare orientativă. Macheta finală o facem împreună. <button type="button" id="mmf-rm" class="mmf-link">șterge logo-ul</button></figcaption></figure>
   </div>
   <fieldset class="mmf-ok"><legend class="mmf-sr">Acorduri obligatorii</legend>
-   <label class="mmf-cb"><input type="checkbox" name="okTerms" id="ok-terms"><span>Am citit și accept <a href="termeni.html" target="_blank" rel="noopener">Termenii și condițiile</a>. *</span></label>
-   <label class="mmf-cb"><input type="checkbox" name="okPrivacy" id="ok-privacy"><span>Am citit <a href="confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a> și înțeleg cum sunt folosite datele mele. *</span></label>
+   <label class="mmf-cb"><input type="checkbox" name="okTerms" id="ok-terms"><span>Accept <a href="termeni.html" target="_blank" rel="noopener">Termenii și condițiile</a> și am citit <a href="confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>. *</span></label>
    <label class="mmf-cb"><input type="checkbox" name="okContact" id="ok-contact"><span>Sunt de acord să fiu contactat de Motion Media în legătură cu această cerere. *</span></label>
   </fieldset>
   <p id="ferr" class="mmf-err" role="alert" hidden></p>
@@ -284,8 +283,8 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
  const c=v('contact');if(!isMail(c)&&!isPhone(c))return err('Lasă-ne un număr de telefon sau o adresă de e-mail validă.',$('f-contact'));
  if(S.city==='alt'&&!v('cityOther'))return err('În ce oraș?',$('f-city'));
  if(!S.scooters)return err('Alege, te rog, numărul de scutere.');
- const oks=['ok-terms','ok-privacy','ok-contact'];F.querySelectorAll('.mmf-cb').forEach(l=>l.classList.remove('bad'));
- const miss=oks.filter(i=>!$(i).checked);if(miss.length){miss.forEach(i=>$(i).closest('.mmf-cb').classList.add('bad'));$(miss[0]).focus();return err('Bifează, te rog, cele trei acorduri obligatorii ca să putem trimite cererea.');}
+ const oks=['ok-terms','ok-contact'];F.querySelectorAll('.mmf-cb').forEach(l=>l.classList.remove('bad'));
+ const miss=oks.filter(i=>!$(i).checked);if(miss.length){miss.forEach(i=>$(i).closest('.mmf-cb').classList.add('bad'));$(miss[0]).focus();return err('Bifează, te rog, ambele acorduri ca să putem trimite cererea.');}
  const data={profile:S.p,name:v('name'),org:v('org'),contact:c,city:S.city==='alt'?v('cityOther'):'București',scooters:S.scooters,start:S.p==='brand'?S.start:'',
   logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:'',consents:{terms:true,privacy:true,contact:true,termsVersion:'2026-12-11',privacyVersion:'2026-12-11'}};
  const lbl=B.textContent;B.disabled=true;B.textContent='se trimite…';

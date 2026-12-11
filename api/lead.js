@@ -6,6 +6,9 @@
 //   LEAD_TO         (opțional) unde ajung cererile; implicit SMTP_USER
 //   SITE_URL        (opțional) implicit https://motionmedia.ro
 //   PHONE           (opțional) telefonul din oferta trimisă clienților
+//   GCAL_CLIENT_ID, GCAL_CLIENT_SECRET, GCAL_REFRESH_TOKEN  (opțional) Google Calendar API:
+//                   la confirmare se creează automat evenimentul cu Google Meet și invitația către client
+//   GCAL_CALENDAR_ID (opțional) implicit 'primary' (calendarul contului care a dat acces)
 
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
@@ -80,7 +83,7 @@ function ics(d, slot, mode, details) {
     'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Discuție Motion Media', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 const btn = (href, label, alt) => `<a href="${href}" style="display:inline-block;background:${alt ? '#ffffff' : '#CAD49A'};color:#0B1626;border:1px solid ${alt ? '#0B1626' : '#CAD49A'};padding:12px 20px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
-const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Director Comercial · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
+const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Director General · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
 const LEGAL = '<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>';
 
 function transport() {
@@ -267,6 +270,42 @@ ${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o
   return res.status(200).json({ ok: true, t: tok });
 }
 
+
+// ---------- Google Calendar (opțional) ----------
+const GCAL_ON = () => !!(process.env.GCAL_CLIENT_ID && process.env.GCAL_CLIENT_SECRET && process.env.GCAL_REFRESH_TOKEN);
+async function gcalEvent(d, slot, mode, details) {
+  const tr = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: process.env.GCAL_CLIENT_ID, client_secret: process.env.GCAL_CLIENT_SECRET, refresh_token: process.env.GCAL_REFRESH_TOKEN, grant_type: 'refresh_token' }),
+  });
+  const tj = await tr.json();
+  if (!tr.ok || !tj.access_token) throw new Error('gcal token: ' + (tj.error || tr.status));
+  const st = localToUTC(slot.slice(0, 10), slot.slice(11)), en = new Date(st.getTime() + 30 * 60e3);
+  const body = {
+    summary: `Motion Media × ${d.o}`,
+    description: `${mode === 'video' ? 'Discuție video (Google Meet)' : 'Discuție telefonică'} cu ${d.n} (${d.o}).\nContact: ${d.k}\nScutere: ${d.s} · Oraș: ${d.c}${details ? '\n' + details : ''}`,
+    start: { dateTime: st.toISOString(), timeZone: TZ }, end: { dateTime: en.toISOString(), timeZone: TZ },
+    attendees: d.e ? [{ email: d.e, displayName: d.n }] : [],
+    reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }] },
+  };
+  if (mode === 'video') body.conferenceData = { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } } };
+  const cal = encodeURIComponent(process.env.GCAL_CALENDAR_ID || 'primary');
+  const er = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${cal}/events?conferenceDataVersion=1&sendUpdates=all`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + tj.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const ej = await er.json();
+  if (!er.ok) throw new Error('gcal event: ' + ((ej.error && ej.error.message) || er.status));
+  const meet = ej.hangoutLink || ((ej.conferenceData && ej.conferenceData.entryPoints || []).find((x) => x.entryPointType === 'video') || {}).uri || '';
+  return { meet, link: ej.htmlLink || '' };
+}
+function gcalTemplate(d, slot, mode, details) {
+  const st = localToUTC(slot.slice(0, 10), slot.slice(11)), en = new Date(st.getTime() + 30 * 60e3);
+  const f = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: `Motion Media × ${d.o}`, dates: `${f(st)}/${f(en)}`, ctz: TZ, details: `${mode === 'video' ? 'Discuție video' : 'Discuție telefonică'} cu ${d.n} (${d.o}). Contact: ${d.k}${details ? '. ' + details : ''}` });
+  if (d.e) q.set('add', d.e);
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+
 // ---------- pagini interne (verificare, trimitere, confirmare) ----------
 function page(title, body) {
   return `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
@@ -351,32 +390,46 @@ async function handleSlots(req, res) {
   return res.status(200).json({ ok: true });
 }
 
-// Laura confirmă intervalul -> clientul primește invitația (.ics)
+// Laura confirmă intervalul -> eveniment în calendar (cu Meet) + invitație către client
 async function handleConfirm(req, res) {
   const q = req.method === 'POST' ? (req.body || {}) : (req.query || {});
   const d = verify(q.t);
   if (!d || !d.sl) return html(res, 403, 'Link invalid', BAD);
-  const label = slotLabel(d.sl);
+  const label = slotLabel(d.sl), auto = GCAL_ON();
   const details = String(q.details || (d.md === 'video' ? '' : `Te sunăm noi la ${d.k}.`)).slice(0, 500);
-  const msg = String(q.msg || `Ne auzim ${label}. Am atașat invitația, ca să o ai în calendar.`).slice(0, 1500);
-  if (!d.e) return html(res, 200, 'Doar telefon', `<h1>${esc(label)}</h1><p class="s">Clientul (${esc(d.n)}, ${esc(d.o)}) a lăsat doar telefon: <strong>${esc(d.k)}</strong>. Sună-l să-i confirmi intervalul.</p>`);
+  const msg = String(q.msg || `Ne auzim ${label}. Invitația îți ajunge și în calendar.`).slice(0, 1500);
   if (req.method === 'POST' && q.action === 'send') {
-    if (d.md === 'video' && !/^https?:\/\//.test(details.trim())) return html(res, 400, 'Lipsește linkul', '<h1>Adaugă linkul de video</h1><p class="s">Pentru o discuție video, pune în câmpul „Detalii” linkul de Google Meet. Întoarce-te și completează-l.</p>');
-    try {
-      await transport().sendMail({
-        from: { name: 'Laura Paveliu · Motion Media', address: process.env.SMTP_USER }, to: d.e, bcc: process.env.LEAD_TO || process.env.SMTP_USER,
-        subject: `Confirmat: Motion Media × ${d.o}, ${label}`,
-        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>${esc(msg).replace(/\n/g, '<br>')}</p><p style="background:#EDEAE6;border-radius:10px;padding:14px 16px"><strong>${esc(label)}</strong> (ora României), 30 de minute<br>${d.md === 'video' ? 'Discuție video' : 'Discuție telefonică'}${details ? '<br>' + esc(details) : ''}</p>${SIGN}${LEGAL}</div>`,
-        icalEvent: { filename: 'motion-media.ics', method: 'PUBLISH', content: ics(d, d.sl, d.md, details) },
-      });
-    } catch (e) { console.error('confirm mail failed', e && e.message); return html(res, 502, 'Eroare', '<h1>Confirmarea nu a plecat</h1><p class="s">Încearcă din nou peste câteva minute.</p>'); }
-    return html(res, 200, 'Confirmat', `<div class="ok"><h1 style="margin:0 0 8px">Confirmat.</h1><p style="margin:0;color:#A9B2C0">${esc(d.e)} a primit invitația pentru ${esc(label)}. Adaug-o și în calendarul tău din fișierul atașat copiei de pe office@.</p></div>`);
+    let meet = '', calLink = '';
+    if (auto) {
+      try { const r = await gcalEvent(d, d.sl, d.md, details); meet = r.meet; calLink = r.link; }
+      catch (e) { console.error(e && e.message); return html(res, 502, 'Eroare calendar', `<h1>Evenimentul nu s-a creat</h1><p class="s">Google Calendar a refuzat cererea. Creează-l manual: <a href="${esc(gcalTemplate(d, d.sl, d.md, details))}" target="_blank">deschide în Google Calendar</a>.</p>`); }
+    } else if (d.md === 'video' && !/^https?:\/\//.test(details.trim())) {
+      return html(res, 400, 'Lipsește linkul', '<h1>Adaugă linkul de video</h1><p class="s">Pentru o discuție video, pune în câmpul „Detalii” linkul de Google Meet. Întoarce-te și completează-l.</p>');
+    }
+    const where = meet || details;
+    if (d.e) {
+      try {
+        await transport().sendMail({
+          from: { name: 'Laura Paveliu · Motion Media', address: process.env.SMTP_USER }, to: d.e, bcc: auto ? undefined : (process.env.LEAD_TO || process.env.SMTP_USER),
+          subject: `Confirmat: Motion Media × ${d.o}, ${label}`,
+          html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>${esc(msg).replace(/\n/g, '<br>')}</p><p style="background:#EDEAE6;border-radius:10px;padding:14px 16px"><strong>${esc(label)}</strong> (ora României), 30 de minute<br>${d.md === 'video' ? 'Discuție video' : 'Discuție telefonică'}${where ? '<br>' + (/^https?:\/\//.test(where) ? `<a href="${esc(where)}">${esc(where)}</a>` : esc(where)) : ''}</p>${SIGN}${LEGAL}</div>`,
+          icalEvent: auto ? undefined : { filename: 'motion-media.ics', method: 'PUBLISH', content: ics(d, d.sl, d.md, where) },
+        });
+      } catch (e) { console.error('confirm mail failed', e && e.message); }
+    }
+    const tail = auto
+      ? `Evenimentul e în calendarul tău${meet ? ', cu link de Google Meet' : ''}${d.e ? ', iar invitația a plecat către ' + esc(d.e) : ''}.${calLink ? ` <a style="color:#CAD49A" href="${esc(calLink)}" target="_blank">Deschide evenimentul</a>` : ''}`
+      : `${d.e ? esc(d.e) + ' a primit invitația.' : ''} <a style="color:#CAD49A" href="${esc(gcalTemplate(d, d.sl, d.md, where))}" target="_blank">Adaugă evenimentul în calendarul tău →</a>`;
+    return html(res, 200, 'Confirmat', `<div class="ok"><h1 style="margin:0 0 8px">Confirmat: ${esc(label)}.</h1><p style="margin:0;color:#A9B2C0">${tail}</p>${!d.e ? `<p style="margin:10px 0 0;color:#A9B2C0">Clientul a lăsat doar telefon: <strong>${esc(d.k)}</strong>. Sună-l să-i confirmi.</p>` : ''}</div>`);
   }
-  return html(res, 200, 'Confirmă discuția', `<h1>${esc(label)}</h1><p class="s">${esc(d.n)} · ${esc(d.o)} · ${esc(d.e)} · discuție ${d.md === 'video' ? 'video' : 'telefonică'}</p>
+  const det = auto
+    ? (d.md === 'video' ? '<p class="s" style="margin-top:14px">Linkul de Google Meet se creează automat și apare în calendarul tău și în invitația clientului.</p><label>Detalii (opțional)</label>' : '<label>Detalii (cine pe cine sună)</label>')
+    : `<label>Detalii ${d.md === 'video' ? '(obligatoriu: linkul de Google Meet)' : '(cine pe cine sună)'}</label>`;
+  return html(res, 200, 'Confirmă discuția', `<h1>${esc(label)}</h1><p class="s">${esc(d.n)} · ${esc(d.o)} · ${esc(d.e || d.k)} · discuție ${d.md === 'video' ? 'video' : 'telefonică'}</p>
 <form method="post" action="/api/lead?a=confirm"><input type="hidden" name="t" value="${esc(q.t)}">
-<label>Mesajul către client</label><textarea name="msg">${esc(msg)}</textarea>
-<label>Detalii ${d.md === 'video' ? '(obligatoriu: linkul de Google Meet)' : '(cine pe cine sună)'}</label><input name="details" value="${esc(details)}" placeholder="${d.md === 'video' ? 'https://meet.google.com/...' : ''}">
-<div class="row"><button class="go" name="action" value="send">confirmă și trimite invitația →</button></div></form>`);
+${d.e ? `<label>Mesajul către client</label><textarea name="msg">${esc(msg)}</textarea>` : '<div class="warn">Clientul a lăsat doar telefon. Evenimentul se adaugă doar în calendarul tău.</div>'}
+${det}<input name="details" value="${esc(details)}" placeholder="${d.md === 'video' && !auto ? 'https://meet.google.com/...' : ''}">
+<div class="row"><button class="go" name="action" value="send">confirmă →</button></div></form>`);
 }
 
 module.exports = async (req, res) => {

@@ -30,3 +30,13 @@ Apoi **Redeploy**.
 5. Pe office@ sosește `[PROGRAMARE] ...`. Apasă pe o variantă → confirmă (la video, pune linkul de Google Meet). Clientul primește invitația cu fișier de calendar (.ics).
 
 Fără variabilele de mediu, formularul afișează eroarea „Nu am putut trimite formularul”, cu link de e-mail.
+
+## 4. Google Calendar + Meet automat (recomandat)
+La confirmarea unei programări, funcția creează evenimentul în calendar, cu link de Google Meet, și trimite invitația clientului. Fără pasul ăsta, confirmarea merge cu fișier .ics și link Meet pus de mână.
+
+1. Google Cloud Console (cu un cont din același Workspace) → proiect nou „motionmedia-site” → APIs & Services → Library → activează **Google Calendar API**.
+2. OAuth consent screen → User type **Internal** → completează numele aplicației și e-mailul.
+3. Credentials → Create credentials → OAuth client ID → **Web application** → Authorized redirect URI: `https://developers.google.com/oauthplayground` → salvează Client ID și Client secret.
+4. https://developers.google.com/oauthplayground → rotița din dreapta-sus → „Use your own OAuth credentials” → pune Client ID și secret → la Step 1 scrie scope-ul `https://www.googleapis.com/auth/calendar.events` → Authorize APIs, **logat cu contul în al cărui calendar trebuie să apară întâlnirile** (contul Laurei sau office@) → Step 2: Exchange authorization code for tokens → copiază **Refresh token**.
+5. Vercel → Environment Variables: `GCAL_CLIENT_ID`, `GCAL_CLIENT_SECRET`, `GCAL_REFRESH_TOKEN` (și, opțional, `GCAL_CALENDAR_ID` dacă nu e calendarul principal) → Redeploy.
+6. Test: confirmă o programare de test → evenimentul apare în calendar cu Meet, iar clientul de test primește invitația de la Google.

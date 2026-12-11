@@ -55,7 +55,7 @@ textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;bor
  <span class="k">Programare · ora României</span>
  <h1>Hai să vorbim <em>15 minute.</em></h1>
  <p class="lead" id="hello"></p>
- <div><p class="q">Cum preferi să vorbim?</p><div class="chips" id="mode"><button type="button" class="chip on" data-v="telefon">la telefon</button><button type="button" class="chip" data-v="video">video, pe Google Meet</button></div></div>
+ <div><p class="q">Cum preferi să vorbim?</p><div class="chips" id="mode"><button type="button" class="chip on" data-v="video">video, pe Google Meet</button><button type="button" class="chip" data-v="telefon">la telefon</button></div></div>
  <div class="cal" aria-label="Calendar">
   <div class="calh"><button type="button" class="nav" id="prev" aria-label="Săptămâna anterioară">←</button><b id="range"></b><button type="button" class="nav" id="next" aria-label="Săptămâna următoare">→</button></div>
   <div class="grid" id="grid"></div>
@@ -89,7 +89,7 @@ const slotOk=(t,hm)=>{if(!isWork(t)||t<today)return false;if(t>today+60*864e5)re
 const dayHasSlot=t=>TIMES.some(hm=>slotOk(t,hm));
 // săptămâna curentă (luni)
 const wd=new Date(today).getUTCDay(),monday=today-((wd+6)%7)*864e5;
-let week=0,cur=null;const S={mode:'telefon',sel:[]};
+let week=0,cur=null;const S={mode:'video',sel:[]};
 function render(){
  const start=monday+week*7*864e5,days=[0,1,2,3,4].map(i=>start+i*864e5);
  $('range').textContent=fmt({day:'numeric',month:'short'}).format(new Date(days[0]))+' – '+fmt({day:'numeric',month:'short'}).format(new Date(days[4]));
