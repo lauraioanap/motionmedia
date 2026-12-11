@@ -18,10 +18,10 @@ const PHONE = process.env.PHONE || '0745 222 082';
 const FROM_NAME = 'Motion Media';
 
 const PACKAGES = [
-  { name: 'Pilot', range: '30–99', min: 30, price: 120 },
-  { name: 'Cartier', range: '100–199', min: 100, price: 110 },
-  { name: 'Oraș', range: '200–299', min: 200, price: 95 },
-  { name: 'Takeover', range: '300+', min: 300, price: 80 },
+  { name: 'Around the City', range: '30–99', min: 30, price: 120 },
+  { name: "Haven't We Met Before?", range: '100–199', min: 100, price: 110 },
+  { name: 'Professional Wanderer', range: '200–299', min: 200, price: 95 },
+  { name: "I'm Everywhere", range: '300+', min: 300, price: 80 },
 ];
 const BRAND_SC = ['30–99', '100–199', '200–299', '300+', 'nu știu încă'];
 const FLEET_SC = ['sub 30', '30–99', '100–299', '300+'];
@@ -83,7 +83,7 @@ function ics(d, slot, mode, details) {
     'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Discuție Motion Media', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 const btn = (href, label, alt) => `<a href="${href}" style="display:inline-block;background:${alt ? '#ffffff' : '#CAD49A'};color:#0B1626;border:1px solid ${alt ? '#0B1626' : '#CAD49A'};padding:12px 20px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
-const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Managing Director · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
+const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Co-Founder · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
 const LEGAL = '<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>';
 
 function transport() {
@@ -124,7 +124,7 @@ function offerHtml(d, ed) {
   const rows = PACKAGES.map((p) => {
     const on = sel && p.range === sel.range;
     const st = on ? 'background:#0B1626;color:#EDEAE6;font-weight:600' : 'color:#0B1626';
-    return `<tr><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${p.name}${on ? ' · ales de tine' : ''}</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${p.range} scutere</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;text-align:right;${st}">${eur(p.price)}</td></tr>`;
+    return `<tr><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${esc(p.name)}${on ? ' · ales de tine' : ''}</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;${st}">${p.range} scutere</td><td style="padding:10px 12px;border-bottom:1px solid #E2DED8;text-align:right;${st}">${eur(p.price)}</td></tr>`;
   }).join('');
   const example = sel
     ? `<p style="margin:0 0 16px">Exemplu pentru pachetul ales: <strong>${sel.min} scutere × ${eur(sel.price)} = ${eur(sel.min * sel.price)} pe lună</strong>, plus TVA.</p>`
