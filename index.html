@@ -2,9 +2,71 @@
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1626"><link rel="icon" href="img/icon.png">
 <title>Motion Media — reclama ta, peste tot în oraș</title>
 <meta name="description" content="Reclame pe cutiile scuterelor de livrare din București, cu dovadă GPS.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url('fonts/inter-tight.woff2') format('woff2');font-weight:300 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+</style>
 <style>body{margin:0;font-family:'Inter Tight',sans-serif} html{scroll-behavior:smooth} a{color:inherit} a:hover{opacity:0.75} input::placeholder{color:#9AA0AA} input:focus{border-bottom-width:2px !important} input:invalid:focus{border-bottom-color:#B3261E !important} #send:disabled{cursor:wait} img{max-width:100%} @media (max-width:760px){ #start > div{justify-content:flex-start !important;padding-top:calc(50svh - 20px) !important;padding-bottom:72px !important;gap:44px !important} #heroline{gap:10px !important} #start > div > p{margin-top:44px !important} #heroline{flex-wrap:nowrap !important;gap:12px !important;min-height:0 !important} #heroline > span{font-size:34px !important;white-space:nowrap !important;flex:none} #heroline > div{flex:1 1 auto;min-width:0;gap:6px !important} #heroline > div > span{white-space:normal !important;line-height:1.05 !important} #heroline > div > span:nth-child(2){font-size:min(14px,3.6vw) !important;white-space:nowrap !important;overflow:visible;min-height:2.1em;display:flex;align-items:center} #heroline > div > span:nth-child(1),#heroline > div > span:nth-child(3){font-size:11px !important;height:1.1em;white-space:nowrap !important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)} #steps{grid-template-columns:1fr !important;gap:32px !important}   #vizual img{width:124% !important;max-width:none !important;height:auto !important;margin-left:-10% !important} #start{min-height:100svh !important} section h2{font-size:clamp(36px,10vw,44px) !important}  } section nav{display:none !important} section{min-height:0 !important} section > div{padding-top:clamp(64px,8vw,120px) !important;padding-bottom:clamp(64px,8vw,120px) !important} #start{min-height:min(100vh,860px) !important} #start > div{justify-content:flex-start !important;padding-top:calc(min(100vh,860px) / 2 - 70px) !important} html,body{overflow-x:hidden} @media (max-width:760px){ section *{max-width:100% !important; box-sizing:border-box} section nav{display:none !important} section [style*='nowrap']{white-space:normal !important} section p[style*='width']{width:auto !important} section{min-height:0 !important} section > div{padding:56px 24px !important} section [style*='grid-template-columns']{grid-template-columns:1fr !important} }</style>
+<style>.mm-lede{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.5;font-weight:300;max-width:640px;color:#5B6270}
+.mmf{max-width:760px;width:100%;display:flex;flex-direction:column;gap:20px}
+.mmf [hidden]{display:none!important}
+.mmf-prog{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5B6270}
+.mmf-bar{flex:1;max-width:160px;height:2px;background:#cfcac3;position:relative;overflow:hidden}
+.mmf-bar i{position:absolute;inset:0 50% 0 0;background:#0B1626;transition:right .35s ease}
+.mmf-s1{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.mmf-s1{grid-template-columns:1fr 1fr}}
+.mmf-card{position:relative;text-align:left;display:flex;flex-direction:column;gap:10px;padding:22px 22px 26px;min-height:150px;border:1px solid #0B1626;border-radius:14px;background:transparent;color:#0B1626;font:inherit;cursor:pointer;transition:background .2s,color .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.mmf-card:hover{background:#0B1626;color:#EDEAE6}}.mmf-card:focus-visible{background:#0B1626;color:#EDEAE6;outline:none}
+.mmf-card:active{transform:scale(.985)}
+.mmf-k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.mmf-t{font-weight:500;letter-spacing:-.03em;font-size:clamp(24px,6.4vw,30px);line-height:1.05}
+.mmf-t em,.mmf-h em,.mmf-sentt em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mmf-d{font-size:15px;line-height:1.45;font-weight:300;max-width:32ch}
+.mmf-go{position:absolute;right:20px;top:18px;font-size:22px}
+.mmf-s2{display:flex;flex-direction:column;gap:26px;margin:0}
+.mmf-back{align-self:flex-start;background:none;border:0;padding:10px 0;min-height:44px;font:inherit;font-size:14px;color:#5B6270;cursor:pointer}
+.mmf-h{margin:-14px 0 0;font-weight:500;letter-spacing:-.035em;font-size:clamp(26px,6.6vw,40px);line-height:1}
+.mmf-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:640px){.mmf-grid{grid-template-columns:1fr 1fr}.mmf-wide{grid-column:1/-1}}
+.mmf-f{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#5B6270}
+.mmf-f input{font:inherit;font-size:16px;color:#0B1626;background:transparent;border:0;border-bottom:1px solid #0B1626;border-radius:0;padding:10px 0;min-height:44px;outline:none;-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box}
+.mmf-f input:focus{border-bottom:2px solid #0B1626;padding-bottom:9px}
+.mmf-f input[aria-invalid=true]{border-bottom-color:#B3261E}
+.mmf-f input::placeholder{color:#9AA0AA}
+.mmf-hint{font-size:13px;color:#7A808C;font-style:italic;font-family:'Instrument Serif',serif;font-size:16px}
+.mmf-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mmf-q legend{padding:0;margin-bottom:12px;font-size:14px;color:#5B6270}
+.mmf-chips{display:flex;flex-wrap:wrap;gap:10px}
+.mmf .chip{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0B1626;background:transparent;color:#0B1626;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.mmf .chip.on{background:#0B1626;color:#EDEAE6}
+.mmf-city{margin-top:4px}
+.mmf-up{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px dashed #9AA0AA;border-radius:14px}
+.mmf-upq{margin:0;font-size:16px;line-height:1.45;color:#0B1626}
+.mmf-upq span{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px}
+.mmf-upq small{color:#7A808C;font-size:13px}
+.mmf-drop{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:12px 16px;border-radius:10px;background:#E2DED8;color:#0B1626;font-size:14px;cursor:pointer}
+.mmf-drop:focus-within{outline:2px solid #0B1626;outline-offset:2px}
+.mmf-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.mmf-drop.drag{background:#CAD49A}
+.mmf-prev{margin:0;display:flex;flex-direction:column;gap:8px}
+.mmf-prev canvas{width:100%;height:auto;border-radius:10px;display:block;background:#EDEAE6}
+.mmf-prev figcaption{font-size:13px;color:#5B6270}
+.mmf-link{background:none;border:0;padding:0 0 0 6px;font:inherit;font-size:13px;color:#0B1626;text-decoration:underline;cursor:pointer;min-height:32px}
+.mmf-err{margin:0;font-size:14px;color:#B3261E}
+.mmf-send{align-self:stretch;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0B1626;background:#CAD49A;border:0;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:52px}
+@media(min-width:640px){.mmf-send{align-self:flex-start}}
+.mmf-send:disabled{opacity:.6;cursor:wait}
+.mmf-legal{margin:-10px 0 0;font-size:12.5px;line-height:1.5;color:#7A808C;max-width:60ch}
+.mmf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mmf-sentbox{background:#0B1626;color:#EDEAE6;padding:clamp(24px,6vw,40px);border-radius:14px;display:flex;flex-direction:column;gap:14px}
+.mmf-sentt{font-weight:500;letter-spacing:-.045em;font-size:clamp(32px,8vw,44px)}
+.mmf-sentt em{color:#CAD49A}
+.mmf-sentbox p{margin:0;font-size:15px;line-height:1.5;color:#A9B2C0}
+.mmf-sentbox img{width:100%;border-radius:10px;display:block}
+.mm-legalfoot{font-size:12px;line-height:1.6;color:#7A808C;margin-top:-20px}.mm-legalfoot a{color:#5B6270}</style>
 </head><body>
 
 
@@ -76,30 +138,42 @@
 <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(32px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; gap: 36px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6270">Contact</span>
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(44px, 6.2vw, 100px); line-height: 0.95">îți facem loc <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">în trafic.</span></h2>
-<p style="margin: 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; font-weight: 300; max-width: 680px; color: #5B6270; width: 835px">Lasă-ne datele și te sunăm noi. Fără ambuteiaj de e-mailuri. Promitem.</p>
-<div id="sent" style="display:none">
-<div style="background: #0B1626; color: #EDEAE6; padding: 40px; max-width: 760px; box-sizing: border-box"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: 40px">ai prins <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #CAD49A">verde.</span></div><p style="margin: 12px 0 0; font-size: 15px; color: #A9B2C0">Te sunăm în cel mult o zi lucrătoare.</p></div>
-</div>
-<div id="form">
-<form id="lead" novalidate style="display: flex; flex-direction: column; gap: 28px; max-width: 760px; margin: 0">
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5B6270">Numele tău *<input type="text" name="name" id="f-name" placeholder="Andrei Popescu" required autocomplete="name" style="font-family: 'Inter Tight', sans-serif; font-size: 16px; color: #0B1626; background: transparent; border: none; border-bottom: 1px solid #0B1626; padding: 10px 0; outline: none; min-height: 44px"></label>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5B6270">Brandul<input type="text" name="brand" id="f-brand" placeholder="Numele firmei" autocomplete="organization" style="font-family: 'Inter Tight', sans-serif; font-size: 16px; color: #0B1626; background: transparent; border: none; border-bottom: 1px solid #0B1626; padding: 10px 0; outline: none; min-height: 44px"></label>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5B6270">Telefon sau e-mail *<input type="text" name="contact" id="f-contact" placeholder="07xx xxx xxx" required autocomplete="tel" style="font-family: 'Inter Tight', sans-serif; font-size: 16px; color: #0B1626; background: transparent; border: none; border-bottom: 1px solid #0B1626; padding: 10px 0; outline: none; min-height: 44px"></label>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #5B6270">Domeniul de activitate<input type="text" name="domeniu" id="f-domeniu" placeholder="" style="font-family: 'Inter Tight', sans-serif; font-size: 16px; color: #0B1626; background: transparent; border: none; border-bottom: 1px solid #0B1626; padding: 10px 0; outline: none; min-height: 44px"></label>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 14px; color: #5B6270">Câte scutere?</span>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" class="chip" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #0B1626; background: transparent; color: #0B1626; cursor: pointer">30–99</button><button type="button" class="chip" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #0B1626; background: transparent; color: #0B1626; cursor: pointer">100–199</button><button type="button" class="chip" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #0B1626; background: transparent; color: #0B1626; cursor: pointer">200–299</button><button type="button" class="chip" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #0B1626; background: transparent; color: #0B1626; cursor: pointer">300+</button>
-</div></div>
-<p id="ferr" role="alert" style="display:none;margin:0;font-size:14px;color:#B3261E"></p>
-<button type="submit" id="send" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #0B1626; background: #CAD49A; border: none; padding: 14px 22px; border-radius: 999px; cursor: pointer; min-height: 44px">programează discuția →</button>
-</form>
+<p class="mm-lede">Spune-ne cine ești și îți arătăm doar ce te interesează.</p>
+<div id="mmf" class="mmf">
+ <div class="mmf-prog" aria-hidden="true"><span id="mmf-stepl">pasul 1 din 2</span><span class="mmf-bar"><i id="mmf-bari"></i></span></div>
+ <div id="mmf-s1" class="mmf-s1" role="group" aria-label="Cine ești?">
+  <button type="button" class="mmf-card" data-p="brand"><span class="mmf-k">Sunt un brand</span><span class="mmf-t">Vreau reclamă <em>în mișcare.</em></span><span class="mmf-d">Logo-ul tău pe cutiile scuterelor care traversează orașul, zi de zi.</span><span class="mmf-go" aria-hidden="true">→</span></button>
+  <button type="button" class="mmf-card" data-p="flota"><span class="mmf-k">Am o flotă de scutere</span><span class="mmf-t">Vreau să câștig <em>din flota mea.</em></span><span class="mmf-d">Cutiile curierilor tăi merg oricum prin tot orașul. Hai să le facem să aducă bani.</span><span class="mmf-go" aria-hidden="true">→</span></button>
+ </div>
+ <form id="lead" class="mmf-s2" novalidate hidden>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="mmf-hp">
+  <button type="button" class="mmf-back" id="mmf-back">← înapoi</button>
+  <h3 class="mmf-h" id="mmf-h"></h3>
+  <div class="mmf-grid">
+   <label class="mmf-f">Numele tău *<input type="text" name="name" id="f-name" placeholder="Andrei Popescu" required autocomplete="name" maxlength="80"></label>
+   <label class="mmf-f"><span id="l-org">Brandul *</span><input type="text" name="org" id="f-org" required autocomplete="organization" maxlength="100"></label>
+   <label class="mmf-f mmf-wide">Telefon sau e-mail *<input type="text" name="contact" id="f-contact" placeholder="07xx xxx xxx sau nume@firma.ro" required autocomplete="email" inputmode="email" maxlength="120"><small class="mmf-hint">Promitem să nu-ți facem trafic în căsuța de e-mail.</small></label>
+  </div>
+  <fieldset class="mmf-q"><legend>Orașul</legend><div class="mmf-chips" data-name="city"><button type="button" class="chip on" data-v="București" aria-pressed="true">București</button><button type="button" class="chip" data-v="alt" aria-pressed="false">alt oraș</button></div>
+   <label class="mmf-f mmf-city" id="w-city" hidden>Care oraș?<input type="text" name="cityOther" id="f-city" placeholder="ex.: Cluj-Napoca" maxlength="60" autocomplete="address-level2"></label></fieldset>
+  <fieldset class="mmf-q"><legend id="l-sc">Câte scutere?</legend><div class="mmf-chips" data-name="scooters" id="c-sc"></div></fieldset>
+  <fieldset class="mmf-q" data-only="brand"><legend>Când vrei să începi?</legend><div class="mmf-chips" data-name="start"><button type="button" class="chip" data-v="luna asta" aria-pressed="false">luna asta</button><button type="button" class="chip" data-v="luna viitoare" aria-pressed="false">luna viitoare</button><button type="button" class="chip" data-v="în 2–3 luni" aria-pressed="false">în 2–3 luni</button><button type="button" class="chip" data-v="doar mă informez" aria-pressed="false">doar mă informez</button></div></fieldset>
+  <div class="mmf-up" data-only="brand">
+   <p class="mmf-upq">Vrei să vezi cum ar arăta brandul tău pe străzile orașului? <span>Atașează logo-ul aici.</span> <small>(opțional)</small></p>
+   <label class="mmf-drop" id="mmf-drop"><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span id="mmf-dropt">alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB</span></label>
+   <figure class="mmf-prev" id="mmf-prev" hidden><canvas id="mmf-cv" width="1640" height="1000" aria-label="Simulare: logo-ul tău pe cutia scuterului"></canvas><figcaption>Simulare orientativă. Macheta finală o facem împreună. <button type="button" id="mmf-rm" class="mmf-link">șterge logo-ul</button></figcaption></figure>
+  </div>
+  <p id="ferr" class="mmf-err" role="alert" hidden></p>
+  <button type="submit" id="send" class="mmf-send">vreau să ne auzim pentru ofertă →</button>
+  <p class="mmf-legal">Trimițând formularul, ne transmiți datele de mai sus ca să te contactăm în legătură cu cererea ta. Află cum le folosim în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+ </form>
+ <div id="sent" class="mmf-sent" hidden><div class="mmf-sentbox"><div class="mmf-sentt">ai prins <em>verde.</em></div><p id="sent-p"></p><img id="sent-img" alt="Simularea cu logo-ul tău pe cutia scuterului" hidden></div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #0B1626; padding-top: 24px; margin-top: 24px">
 <span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: 24px">reclama ta poate fi <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">aici.</span></span>
 <span style="font-size: 14px; color: #5B6270"><a href="mailto:office@motionmedia.ro" style="text-decoration:none">office@motionmedia.ro</a> · București</span>
+</div>
+<div class="mm-legalfoot">Site operat de <strong>EVN CREACTIV SOLUTIONS SRL</strong> · CUI 48725895 · Nr. Reg. Com. J2023016418405 · Sediu: Intr. Gheorghe Simionescu nr. 19, Sector 1, București · <a href="confidentialitate.html">Politica de confidențialitate</a>
 </div>
 </div>
 <nav aria-label="Secțiuni" style="flex: 1 1 220px; min-width: 200px; box-sizing: border-box; padding: clamp(32px, 6vw, 96px) 48px; display: flex; flex-direction: column; gap: 2px"><a href="#start" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>01&nbsp;&nbsp;start</span></a><a href="#oras" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>02&nbsp;&nbsp;orașul</span></a><a href="#idee" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>03&nbsp;&nbsp;ideea</span></a><a href="#vizual" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>04&nbsp;&nbsp;unde stă</span></a><a href="#pasi" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>05&nbsp;&nbsp;cum începi</span></a><a href="#contact" aria-current="true" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #0B1626; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: #CAD49A; border: 1px solid #CAD49A"></span><span>06&nbsp;&nbsp;contact</span></a></nav>
@@ -115,25 +189,100 @@ const P=document.getElementById('w-prev'),C=document.getElementById('w-cur'),X=d
 function show(k){if(P)P.textContent=k>0?at(k-1):'';if(C)C.textContent=at(k);if(X)X.textContent=k>=N-1?'':at(k+1);}
 function tick(k){show(k);if(k>=N-1){setTimeout(()=>tick(0),3000);return}const p=k/(N-1);setTimeout(()=>tick(k+1),260+900*p*p*p)}
 show(0);setTimeout(()=>tick(1),400);
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(o=>{o.style.background='transparent';o.style.color='#0B1626'});b.style.background='#0B1626';b.style.color='#EDEAE6';}));
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(id==='contact'){const f=document.getElementById('f-name');if(f)setTimeout(()=>f.focus({preventScroll:true}),700);}}));
-let fleet='';document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{fleet=b.textContent.trim();}));
-const F=document.getElementById('lead'),E=document.getElementById('ferr'),B=document.getElementById('send'),TO='office@motionmedia.ro';
-function err(m){E.textContent=m;E.style.display=m?'block':'none';}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}));
+
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const S={p:null,city:'București',scooters:'',start:'',logo:null,mock:null,t0:0};
+const SC={brand:['30–99','100–199','200–299','300+','nu știu încă'],flota:['sub 30','30–99','100–299','300+']};
+const TXT={
+ brand:{h:'Hai să-ți punem brandul <em>în mișcare.</em>',org:'Brandul *',ph:'Numele brandului',send:'vreau să ne auzim pentru ofertă →',sc:'Pe câte scutere vrei reclama?'},
+ flota:{h:'Hai să-ți punem flota <em>la treabă.</em>',org:'Firma sau flota *',ph:'Numele firmei',send:'vreau să aflu cât pot câștiga →',sc:'Câte scutere ai?'}};
+const F=$('lead'),E=$('ferr'),B=$('send');
+function prog(n){$('mmf-stepl').textContent='pasul '+n+' din 2';$('mmf-bari').style.right=n===1?'50%':'0';}
+function chipGroup(g){g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b?'true':'false')});
+ const n=g.dataset.name,v=b.dataset.v;S[n]=v;if(n==='city'){$('w-city').hidden=v!=='alt';if(v==='alt')setTimeout(()=>$('f-city').focus(),50);}err('');});}
+document.querySelectorAll('#mmf .mmf-chips').forEach(chipGroup);
+function setProfile(p){
+ if(S.p!==p){S.scooters='';}
+ S.p=p;const t=TXT[p];$('mmf-h').innerHTML=t.h;$('l-org').textContent=t.org;$('f-org').placeholder=t.ph;B.textContent=t.send;$('l-sc').textContent=t.sc;
+ $('c-sc').innerHTML=SC[p].map(v=>'<button type="button" class="chip'+(S.scooters===v?' on':'')+'" data-v="'+v+'" aria-pressed="'+(S.scooters===v)+'">'+v+'</button>').join('');
+ F.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==p);
+ $('mmf-s1').hidden=true;F.hidden=false;prog(2);S.t0=Date.now();
+ $('mmf').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.mmf-card').forEach(c=>c.addEventListener('click',()=>setProfile(c.dataset.p)));
+$('mmf-back').addEventListener('click',()=>{F.hidden=true;$('mmf-s1').hidden=false;prog(1);err('');$('mmf').scrollIntoView({behavior:'smooth',block:'start'});});
+function err(m,el){E.innerHTML=m||'';E.hidden=!m;F.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){el.setAttribute('aria-invalid','true');el.focus();}}
+
+/* ---------- mockup ---------- */
+const MOCK={W:1640,H:1000,faces:[{q:[[190,204],[436,192],[436,386],[190,386]],shade:0},{q:[[438,192],[704,200],[704,388],[438,388]],shade:.2}]};
+let BASE=null;function base(){return BASE||(BASE=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src='img/scooter-gol.png';}));}
+function loadImg(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('img'));i.src=u;});}
+function analyse(img){
+ let w=img.naturalWidth||600,h=img.naturalHeight||300;const k=Math.min(1,1200/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+ const d=x.getImageData(0,0,w,h).data,px=(i,j)=>{const o=(j*w+i)*4;return[d[o],d[o+1],d[o+2],d[o+3]]};
+ const cs=[px(0,0),px(w-1,0),px(0,h-1),px(w-1,h-1)],opaque=cs.every(p=>p[3]>200);
+ let bg=null;if(opaque){bg=[0,1,2].map(k=>Math.round(cs.reduce((s,p)=>s+p[k],0)/4));}
+ let lum=0,n=0,x0=w,y0=h,x1=-1,y1=-1;
+ for(let j=0;j<h;j+=1)for(let i=0;i<w;i+=1){const o=(j*w+i)*4,a=d[o+3];let on;
+  if(bg)on=a>40&&(Math.abs(d[o]-bg[0])+Math.abs(d[o+1]-bg[1])+Math.abs(d[o+2]-bg[2]))>36;else on=a>40;
+  if(on){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j;if(!bg&&(i%3===0)){lum+=(.2126*d[o]+.7152*d[o+1]+.0722*d[o+2])/255;n++;}}}
+ if(x1<0){x0=0;y0=0;x1=w-1;y1=h-1;}
+ const pad=2,cw=x1-x0+1+pad*2,ch=y1-y0+1+pad*2,t=document.createElement('canvas');t.width=cw;t.height=ch;const tx=t.getContext('2d');
+ if(bg){tx.fillStyle='rgb('+bg+')';tx.fillRect(0,0,cw,ch);}tx.drawImage(c,x0-pad,y0-pad,cw,ch,0,0,cw,ch);
+ let face=bg?'rgb('+bg+')':((n?lum/n:0)<.55?'#F4F2EE':'#151515');
+ return{logo:t,face};
+}
+function quad(x,q){x.beginPath();x.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)x.lineTo(q[i][0],q[i][1]);x.closePath();}
+async function render(a){
+ const cv=$('mmf-cv'),x=cv.getContext('2d'),b=await base();x.clearRect(0,0,MOCK.W,MOCK.H);x.drawImage(b,0,0,MOCK.W,MOCK.H);
+ MOCK.faces.forEach(f=>{const q=f.q,xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),L=Math.min(...xs),R=Math.max(...xs),T=Math.min(...ys),Bt=Math.max(...ys);
+  x.save();quad(x,q);x.clip();x.fillStyle=a.face;x.fillRect(L,T,R-L,Bt-T);
+  const iw=(R-L)*.74,ih=(Bt-T)*.62,s=Math.min(iw/a.logo.width,ih/a.logo.height),lw=a.logo.width*s,lh=a.logo.height*s;
+  x.drawImage(a.logo,L+(R-L-lw)/2,T+(Bt-T-lh)/2+4,lw,lh);
+  const g=x.createLinearGradient(L,T,L,Bt);g.addColorStop(0,'rgba(255,255,255,.06)');g.addColorStop(1,'rgba(0,0,0,.10)');x.fillStyle=g;x.fillRect(L,T,R-L,Bt-T);
+  if(f.shade){x.fillStyle='rgba(0,0,0,'+f.shade+')';x.fillRect(L,T,R-L,Bt-T);}
+  x.restore();});
+ x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;x.beginPath();x.moveTo(437,193);x.lineTo(437,387);x.stroke();
+}
+async function onFile(file){
+ if(!file)return;if(file.size>8*1024*1024){err('Fișierul e prea mare. Alege un logo de maximum 8 MB.');return;}
+ if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){err('Acceptăm PNG, JPG, SVG sau WEBP.');return;}
+ try{const img=await loadImg(file),a=analyse(img);await render(a);
+  S.logo=a.logo.toDataURL('image/png');S.mock=$('mmf-cv').toDataURL('image/jpeg',.86);S.logoName=file.name.slice(0,80);
+  $('mmf-prev').hidden=false;$('mmf-dropt').textContent='✓ '+file.name+' · alege alt fișier';err('');
+ }catch(e){err('Nu am putut citi imaginea. Încearcă un PNG sau JPG.');}
+}
+$('f-logo').addEventListener('change',e=>onFile(e.target.files[0]));
+const dz=$('mmf-drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('drag')}));
+dz.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
+$('mmf-rm').addEventListener('click',()=>{S.logo=S.mock=null;$('f-logo').value='';$('mmf-prev').hidden=true;$('mmf-dropt').textContent='alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB';});
+
+/* ---------- submit ---------- */
+const isMail=c=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c),isPhone=c=>{const n=c.replace(/[^0-9]/g,'');return /^[+0-9 ()./-]+$/.test(c)&&n.length>=9&&n.length<=15};
 F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
- const v=n=>(F.elements[n].value||'').trim();
- if(F.elements['_honey'].value)return;
- if(!v('name')){err('Scrie-ne, te rog, numele tău.');F.elements['name'].focus();return;}
- const c=v('contact'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||c.replace(/[^0-9]/g,'').length>=9;
- if(!ok){err('Lasă-ne un număr de telefon sau o adresă de e-mail validă.');F.elements['contact'].focus();return;}
- const data={Nume:v('name'),Brand:v('brand'),Contact:c,Domeniu:v('domeniu'),'Număr scutere':fleet||'nespecificat',_subject:'Cerere nouă de pe motionmedia.ro — '+(v('brand')||v('name')),_template:'table',_captcha:'false'};
- if(c.includes('@'))data._replyto=c;
- const lbl=B.textContent;B.disabled=true;B.style.opacity='0.6';B.textContent='se trimite…';
- try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
-  document.getElementById('form').style.display='none';document.getElementById('sent').style.display='block';
- }catch(e){B.disabled=false;B.style.opacity='';B.textContent=lbl;
-  const body=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,x])=>k+': '+x).join('\n');
-  E.innerHTML='Nu am putut trimite formularul. Încearcă din nou sau <a href="mailto:'+TO+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)+'" style="color:inherit;text-decoration:underline">trimite-ne un e-mail</a>.';E.style.display='block';}
+ const v=n=>(F.elements[n].value||'').trim();if(v('website'))return;
+ if(!v('name'))return err('Scrie-ne, te rog, numele tău.',$('f-name'));
+ if(!v('org'))return err(S.p==='brand'?'Spune-ne numele brandului.':'Spune-ne numele firmei.',$('f-org'));
+ const c=v('contact');if(!isMail(c)&&!isPhone(c))return err('Lasă-ne un număr de telefon sau o adresă de e-mail validă.',$('f-contact'));
+ if(S.city==='alt'&&!v('cityOther'))return err('În ce oraș?',$('f-city'));
+ if(!S.scooters)return err('Alege, te rog, numărul de scutere.');
+ const data={profile:S.p,name:v('name'),org:v('org'),contact:c,city:S.city==='alt'?v('cityOther'):'București',scooters:S.scooters,start:S.p==='brand'?S.start:'',
+  logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:''};
+ const lbl=B.textContent;B.disabled=true;B.textContent='se trimite…';
+ try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+  F.hidden=true;$('mmf').querySelector('.mmf-prog').hidden=true;$('sent').hidden=false;
+  let m=S.p==='brand'?'Revenim în cel mult o zi lucrătoare cu oferta potrivită pentru tine.':'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ta.';
+  if(data.mockup){m+=isMail(c)?' Simularea cu logo-ul tău ți-am trimis-o și pe e-mail.':' Păstrează simularea de mai jos, o discutăm împreună.';$('sent-img').src=data.mockup;$('sent-img').hidden=false;}
+  $('sent-p').textContent=m;$('sent').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){B.disabled=false;B.textContent=lbl;
+  const body='Profil: '+(S.p==='brand'?'brand':'flotă')+'\nNume: '+data.name+'\n'+(S.p==='brand'?'Brand':'Firmă')+': '+data.org+'\nContact: '+c+'\nOraș: '+data.city+'\nScutere: '+data.scooters+(data.start?'\nStart: '+data.start:'');
+  err('Nu am putut trimite formularul. Încearcă din nou sau <a href="mailto:office@motionmedia.ro?subject='+encodeURIComponent('Cerere de pe motionmedia.ro — '+data.org)+'&body='+encodeURIComponent(body)+'">scrie-ne direct pe e-mail</a>.');}
 });
+})();
 </script></body></html>
