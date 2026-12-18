@@ -83,7 +83,8 @@ function ics(d, slot, mode, details) {
     'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Discuție Motion Media', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 const btn = (href, label, alt) => `<a href="${href}" style="display:inline-block;background:${alt ? '#ffffff' : '#CAD49A'};color:#0B1626;border:1px solid ${alt ? '#0B1626' : '#CAD49A'};padding:12px 20px;border-radius:999px;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
-const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Co-Founder · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>`;
+const LOGO = `<img src="${SITE}/img/logo-mail.png" width="78" height="40" alt="Motion Media" style="display:block;border:0;margin:14px 0 0">`;
+const SIGN = `<p style="margin:24px 0 0">Cu drag,<br><strong>Laura Paveliu</strong><br>Co-Founder · Motion Media<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>${LOGO}`;
 const LEGAL = '<p style="margin:24px 0 0;font-size:11px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>';
 
 function transport() {
@@ -140,7 +141,7 @@ ${example}
 <p style="margin:0 0 12px"><strong>De știut:</strong> producție €35–50/scuter, o singură dată · exclusivitate pe categorie +20–30% · prețuri în euro fără TVA, facturate în lei la cursul BNR · garantate ${esc(ed.validity)}, în limita scuterelor disponibile.</p>
 ${note}
 <p style="margin:0 0 12px">Hai să stabilim zonele și perioada: răspunde la acest e-mail sau sună-ne la ${esc(PHONE)}.</p>
-<p style="margin:18px 0 0">Cu drag,<br><strong>Laura Paveliu</strong> · Co-Founder · Motion Media<br><span style="color:#5B6270">${esc(PHONE)} · office@motionmedia.ro · motionmedia.ro</span></p>
+<p style="margin:18px 0 0">Cu drag,<br><strong>Laura Paveliu</strong> · Co-Founder · Motion Media<br><span style="color:#5B6270">${esc(PHONE)} · office@motionmedia.ro · motionmedia.ro</span></p>${LOGO}
 <p style="margin:18px 0 0;font-size:10px;color:#9A9690">EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p>
 </div>`;
 }
@@ -148,10 +149,10 @@ ${note}
 
 // ---------- invitația la discuție (ciornă editabilă) ----------
 const INVITE_DEFAULTS = {
-  subject: (d) => `Hai să vorbim 15 minute despre ${d.o}`,
+  subject: (d) => `Să stabilim detaliile pentru ${d.o}`,
   intro: (d) => d.p === 'brand'
-    ? `Îți mulțumim pentru interesul față de Motion Media. Ca să-ți pregătim o ofertă pe măsura campaniei ${d.o}, hai să vorbim la telefon 15 minute despre zone, perioadă și obiective.`
-    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim la telefon 15 minute despre zonele în care lucrați și despre câți kilometri parcurg curierii.`,
+    ? `Îți mulțumim pentru interesul față de Motion Media. Ne putem auzi la telefon pentru a stabili toate detaliile campaniei ${d.o}, în funcție de obiectivele tale.`
+    : `Îți mulțumim că ne-ai scris. Ne putem auzi la telefon pentru a stabili toate detaliile colaborării cu flota ${d.o}, în funcție de obiectivele tale.`,
 };
 function inviteHtml(d, ed, tok) {
   const days = nextWorkdays(3);
@@ -160,7 +161,7 @@ function inviteHtml(d, ed, tok) {
   return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
 <p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
 <p style="margin:0 0 16px">${esc(ed.intro).replace(/\n/g, '<br>')}</p>
-<p style="margin:0 0 6px"><strong>Alege până la 3 variante, în zile diferite.</strong> Apasă pe o oră și se deschide calendarul, unde poți adăuga celelalte variante.</p>
+<p style="margin:0 0 6px">Te rugăm să alegi <strong>minimum 3 intervale orare</strong> în care ai fi disponibil, în zile diferite. Apasă pe o oră și se deschide calendarul, unde poți adăuga celelalte variante. Dacă aceste sugestii nu îți sunt favorabile, selectează „alte zile și ore”.</p>
 <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 12px">${rows}</table>
 <p style="margin:0 0 16px">${btn(base, 'alte zile și ore →')}</p>
 <p style="margin:0 0 16px;font-size:13px;color:#5B6270">Orele sunt în ora României. După ce alegi, îți confirmăm o variantă și primești invitația direct în calendar.</p>
@@ -245,9 +246,9 @@ async function handleLead(req, res) {
 <p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
 <p style="margin:0 0 16px">Am primit cererea ta. ${brand ? 'Revenim cât de repede putem cu oferta pentru ' + esc(d.o) + '.' : 'Revenim cât de repede putem cu o estimare pentru flota ' + esc(d.o) + '.'}</p>
 ${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o)} pe străzile orașului:</p><img src="cid:mock@mm" width="560" alt="Simulare: logo-ul tău pe scuter" style="max-width:100%;border-radius:10px;display:block;margin:0 0 8px"><p style="margin:0 0 16px;font-size:12px;color:#7A808C">Simulare orientativă. Macheta finală o facem împreună.</p>` : ''}
-<p style="margin:0 0 16px">Dacă vrei să stabilim deja când vorbim, alege până la 3 variante care ți se potrivesc:</p>
-<p style="margin:0 0 16px">${btn(`${SITE}/programare.html?t=${encodeURIComponent(tok)}`, 'alege când vorbim →')}</p>
-<p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong><br>office@motionmedia.ro · motionmedia.ro</p>
+<p style="margin:0 0 16px">Ne putem auzi la telefon pentru a stabili toate detaliile, în funcție de obiectivele tale. Alege minimum 3 intervale orare în care ai fi disponibil:</p>
+<p style="margin:0 0 16px">${btn(`${SITE}/programare.html?t=${encodeURIComponent(tok)}`, 'programează o discuție →')}</p>
+<p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong><br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>${LOGO}
 <p style="margin:24px 0 0;font-size:11px;color:#9A9690">Primești acest mesaj pentru că ai completat formularul de pe motionmedia.ro. Cum folosim datele tale: ${SITE}/confidentialitate.html<br>EVN CREACTIV SOLUTIONS SRL · CUI 48725895 · J2023016418405 · Intr. Gheorghe Simionescu nr. 19, Sector 1, București</p></div>`;
     try {
       await t.sendMail({
@@ -354,8 +355,8 @@ async function handleSlots(req, res) {
   if (!b || typeof b !== 'object') return res.status(400).json({ ok: false });
   const d = verify(b.t);
   if (!d) return res.status(403).json({ ok: false, error: 'token' });
-  const slots = Array.isArray(b.slots) ? [...new Set(b.slots)].slice(0, 3) : [];
-  if (!slots.length || !slots.every(validSlot) || new Set(slots.map((x) => x.slice(0, 10))).size !== slots.length) return res.status(400).json({ ok: false, error: 'slots' });
+  const slots = Array.isArray(b.slots) ? [...new Set(b.slots)].slice(0, 5) : [];
+  if (slots.length < 3 || !slots.every(validSlot) || new Set(slots.map((x) => x.slice(0, 10))).size !== slots.length) return res.status(400).json({ ok: false, error: 'slots' });
   const mode = b.mode === 'video' ? 'video' : 'telefon';
   const ph = isPhone(d.k) ? d.k : clean(b.phone, 30);
   if (mode === 'telefon' && !isPhone(ph)) return res.status(400).json({ ok: false, error: 'phone' });
@@ -375,7 +376,7 @@ async function handleSlots(req, res) {
     try {
       await transport().sendMail({
         from: { name: FROM_NAME, address: process.env.SMTP_USER }, to: d.e, subject: 'Am primit variantele tale — Motion Media',
-        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>Mulțumim! Am primit variantele tale pentru discuție:</p><ul>${slots.map((s) => `<li>${esc(slotLabel(s))}</li>`).join('')}</ul><p>Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar.</p><p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong></p>${LEGAL}</div>`,
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>Mulțumim! Am primit variantele tale pentru discuție:</p><ul>${slots.map((s) => `<li>${esc(slotLabel(s))}</li>`).join('')}</ul><p>Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar.</p><p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong><br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>${LOGO}${LEGAL}</div>`,
       });
     } catch (e) { console.error('slots ack failed', e && e.message); }
   }

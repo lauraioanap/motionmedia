@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B1626"><meta name="robots" content="noindex"><link rel="icon" href="img/icon.png">
-<title>Alege când vorbim — Motion Media</title>
+<title>Programează o discuție — Motion Media</title>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Inter Tight';src:url('fonts/inter-tight.woff2') format('woff2');font-weight:300 600;font-display:swap}
@@ -53,7 +53,7 @@ textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;bor
 <div id="nok" hidden><span class="k">Programare</span><h1>Linkul nu <em>funcționează.</em></h1><p class="lead">Folosește linkul din e-mailul primit de la noi sau <a href="./#contact">completează formularul</a>.</p></div>
 <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
  <span class="k">Programare · ora României</span>
- <h1>Hai să vorbim <em>15 minute.</em></h1>
+ <h1>Programează <em>o discuție.</em></h1>
  <p class="lead" id="hello"></p>
  <div id="wph" hidden><p class="q">La ce număr te sunăm? *</p><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" style="width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #9AA0AA;border-radius:12px;background:#fff;color:#0B1626"></div>
  <div class="cal" aria-label="Calendar">
@@ -61,11 +61,11 @@ textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;bor
   <div class="grid" id="grid"></div>
   <div class="times" id="times" hidden><p id="tday"></p><div class="chips" id="tchips"></div></div>
  </div>
- <div><p class="q">Variantele tale <span id="cnt">(0 din 3)</span></p><div class="sel" id="sel"></div></div>
+ <div><p class="q">Variantele tale <span id="cnt">(0, minimum 3)</span></p><div class="sel" id="sel"></div></div>
  <div><p class="q">Vrei să ne spui ceva înainte? (opțional)</p><textarea id="note" maxlength="600" placeholder="ex.: Mă interesează în special zona de nord a orașului."></textarea></div>
  <p class="err" id="err" hidden></p>
  <button class="send" id="send" disabled>trimite variantele →</button>
- <p class="small">Alege până la 3 variante, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+ <p class="small">Alege minimum 3 intervale orare, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
 </div>
 <div id="done" class="ok" hidden><h2>ai prins <em>verde.</em></h2><p id="donep"></p></div>
 </main>
@@ -76,7 +76,7 @@ let lead=null;try{lead=JSON.parse(atob(T.split('.')[0].replace(/-/g,'+').replace
 if(!T||!lead||!lead.n){$('nok').hidden=false;return;}
 $('app').hidden=false;
 const first=(lead.n||'').split(' ')[0];
-$('hello').textContent=(first?'Bună, '+first+'. ':'')+'Te sunăm noi. Alege până la 3 variante, în zile diferite, iar noi îți confirmăm una.';
+$('hello').textContent=(first?'Bună, '+first+'. ':'')+'Ne putem auzi la telefon pentru a stabili toate detaliile, în funcție de obiectivele tale. Te rugăm să alegi minimum 3 intervale orare în care ai fi disponibil, în zile diferite. Îți confirmăm unul dintre ele.';
 const HOL=['01-01','01-02','01-06','01-07','01-24','05-01','06-01','08-15','11-30','12-01','12-25','12-26'];
 const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
 const fmt=(o)=>new Intl.DateTimeFormat('ro-RO',Object.assign({timeZone:'UTC'},o));
@@ -101,9 +101,9 @@ function render(){
   $('tchips').innerHTML=TIMES.map(hm=>'<button type="button" class="chip'+(S.sel.includes(y+'T'+hm)?' on':'')+'" data-s="'+y+'T'+hm+'"'+(slotOk(cur,hm)?'':' disabled')+'>'+hm+'</button>').join('');}
  else $('times').hidden=true;
  $('sel').innerHTML=S.sel.length?S.sel.map(s=>'<div class="it"><span>'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(s.slice(0,10)+'T00:00:00Z'))+', ora '+s.slice(11)+'</span><button type="button" data-rm="'+s+'" aria-label="Șterge varianta">×</button></div>').join(''):'<div class="empty">Alege o zi din calendar, apoi ora.</div>';
- $('cnt').textContent='('+S.sel.length+' din 3)';$('send').disabled=!S.sel.length;
+ $('cnt').textContent=(S.sel.length<3?'('+S.sel.length+', minimum 3)':'('+S.sel.length+')');$('send').disabled=S.sel.length<3;
 }
-function add(s){const y=s.slice(0,10);S.sel=S.sel.filter(x=>!x.startsWith(y));if(S.sel.length>=3){err('Ai deja 3 variante. Șterge una ca să adaugi alta.');return;}S.sel.push(s);S.sel.sort();err('');}
+function add(s){const y=s.slice(0,10);S.sel=S.sel.filter(x=>!x.startsWith(y));if(S.sel.length>=5){err('Poți alege cel mult 5 variante. Șterge una ca să adaugi alta.');return;}S.sel.push(s);S.sel.sort();err('');}
 function err(m){$('err').textContent=m||'';$('err').hidden=!m;}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;cur=+b.dataset.t;render();$('times').scrollIntoView({behavior:'smooth',block:'nearest'});});
 $('tchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const s=b.dataset.s;if(S.sel.includes(s)){S.sel=S.sel.filter(x=>x!==s);}else add(s);render();});
@@ -114,7 +114,7 @@ $('prev').addEventListener('click',()=>{week--;cur=null;render();});$('next').ad
 const pre=qs.get('s');if(pre&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(pre)){const t=Date.parse(pre.slice(0,10)+'T00:00:00Z');if(TIMES.includes(pre.slice(11))&&slotOk(t,pre.slice(11))){add(pre);cur=t;week=Math.max(0,Math.floor((t-monday)/(7*864e5)));}}
 else{const f=[...Array(10).keys()].map(i=>today+i*864e5).find(dayHasSlot);if(f&&f>=monday+7*864e5)week=1;}
 render();
-$('send').addEventListener('click',async()=>{if(!S.sel.length)return;const phone=needPh?$('ph').value.trim():'';if(needPh&&!isPh(phone)){err('Lasă-ne, te rog, un număr de telefon valid.');$('ph').focus();return;}const b=$('send'),l=b.textContent;b.disabled=true;b.textContent='se trimite…';
+$('send').addEventListener('click',async()=>{if(S.sel.length<3){err('Alege, te rog, minimum 3 intervale orare, în zile diferite.');return;}const phone=needPh?$('ph').value.trim():'';if(needPh&&!isPh(phone)){err('Lasă-ne, te rog, un număr de telefon valid.');$('ph').focus();return;}const b=$('send'),l=b.textContent;b.disabled=true;b.textContent='se trimite…';
  try{const r=await fetch('/api/lead?a=slots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,slots:S.sel,mode:'telefon',phone,note:$('note').value.trim()})});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||r.status);
   $('app').hidden=true;$('done').hidden=false;$('donep').textContent='Am primit '+(S.sel.length===1?'varianta ta':'cele '+S.sel.length+' variante')+'. Îți confirmăm una cât de repede putem, iar invitația îți ajunge direct în calendar.';window.scrollTo({top:0,behavior:'smooth'});
