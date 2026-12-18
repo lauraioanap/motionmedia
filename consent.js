@@ -24,7 +24,7 @@
   function add(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(c) { c.v = VERSION; c.t = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
-  function hideFooterLinks() { document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (a) { a.style.display = 'none'; }); }); }
+  function hideFooterLinks() { document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (a) { a.style.display = 'none'; var p = a.previousSibling; if (p && p.nodeType === 3) p.nodeValue = p.nodeValue.replace(/\s*·\s*$/, ''); }); }); }
 
   var loaded = {};
   function apply(c) {

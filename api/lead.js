@@ -151,7 +151,7 @@ const INVITE_DEFAULTS = {
   subject: (d) => `Hai să vorbim 15 minute despre ${d.o}`,
   intro: (d) => d.p === 'brand'
     ? `Îți mulțumim pentru interesul față de Motion Media. Ca să-ți pregătim o ofertă pe măsura campaniei ${d.o}, hai să vorbim la telefon 15 minute despre zone, perioadă și obiective.`
-    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim la telefon 15 minute despre zonele în care lucrați și despre cutiile curierilor.`,
+    : `Îți mulțumim că ne-ai scris. Ca să-ți facem o estimare corectă pentru flota ${d.o}, hai să vorbim la telefon 15 minute despre zonele în care lucrați și despre câți kilometri parcurg curierii.`,
 };
 function inviteHtml(d, ed, tok) {
   const days = nextWorkdays(3);
@@ -244,7 +244,7 @@ async function handleLead(req, res) {
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
 <p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
 <p style="margin:0 0 16px">Am primit cererea ta. ${brand ? 'Revenim în cel mult o zi lucrătoare cu oferta pentru ' + esc(d.o) + '.' : 'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ' + esc(d.o) + '.'}</p>
-${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o)} pe străzile orașului:</p><img src="cid:mock@mm" width="560" alt="Simulare: logo-ul tău pe cutia scuterului" style="max-width:100%;border-radius:10px;display:block;margin:0 0 8px"><p style="margin:0 0 16px;font-size:12px;color:#7A808C">Simulare orientativă. Macheta finală o facem împreună.</p>` : ''}
+${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o)} pe străzile orașului:</p><img src="cid:mock@mm" width="560" alt="Simulare: logo-ul tău pe scuter" style="max-width:100%;border-radius:10px;display:block;margin:0 0 8px"><p style="margin:0 0 16px;font-size:12px;color:#7A808C">Simulare orientativă. Macheta finală o facem împreună.</p>` : ''}
 <p style="margin:0 0 16px">Dacă vrei să stabilim deja când vorbim, alege până la 3 variante care ți se potrivesc:</p>
 <p style="margin:0 0 16px">${btn(`${SITE}/programare.html?t=${encodeURIComponent(tok)}`, 'alege când vorbim →')}</p>
 <p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong><br>office@motionmedia.ro · motionmedia.ro</p>
