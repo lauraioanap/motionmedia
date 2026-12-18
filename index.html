@@ -17,11 +17,11 @@
 .mmf-bar{flex:1;max-width:160px;height:2px;background:#cfcac3;position:relative;overflow:hidden}
 .mmf-bar i{position:absolute;inset:0 50% 0 0;background:#0B1626;transition:right .35s ease}
 .mm-hl{background:#CAD49A;color:#0B1626;font-weight:400;padding:.12em .35em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
-.mmf-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#CAD49A;border-radius:999px;padding:5px;max-width:520px}
-.mmf-swi{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:#0B1626;border-radius:999px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mmf-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:transparent;border:1px solid #0B1626;border-radius:999px;padding:5px;max-width:520px}
+.mmf-swi{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:#CAD49A;border-radius:999px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .mmf-sw[data-p=flota] .mmf-swi{transform:translateX(100%)}
 .mmf-swb{position:relative;z-index:1;min-height:48px;border:0;background:transparent;color:#0B1626;font:500 15px/1.1 'Inter Tight',sans-serif;letter-spacing:-.01em;padding:6px 10px;border-radius:999px;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
-.mmf-swb[aria-selected=true]{color:#CAD49A}
+.mmf-swb[aria-selected=true]{color:#0B1626}
 .mmf-swb:focus-visible{outline:2px solid #0B1626;outline-offset:3px}
 .mmf-sub{margin:-12px 0 0;font-size:15px;line-height:1.5;font-weight:300;color:#5B6270;max-width:56ch}
 .mmf-s2{transition:opacity .25s,transform .25s}.mmf-s2.sw{opacity:0;transform:translateY(8px)}
@@ -155,7 +155,7 @@
 <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(32px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; gap: 36px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6270">Contact</span>
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(44px, 6.2vw, 100px); line-height: 0.95">îți facem loc <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">în trafic.</span></h2>
-<p class="mm-lede"><mark class="mm-hl">Spune-ne cine ești și îți arătăm doar ce te interesează.</mark></p>
+<p class="mm-lede">Spune-ne cine ești și îți arătăm doar ce te interesează.</p>
 <div id="mmf" class="mmf">
  <div class="mmf-sw" id="mmf-sw" role="tablist" aria-label="Cine ești?"><span class="mmf-swi" aria-hidden="true"></span><button type="button" role="tab" class="mmf-swb" data-p="brand" aria-selected="true">sunt brand</button><button type="button" role="tab" class="mmf-swb" data-p="flota" aria-selected="false">am flotă de scutere</button></div>
  <form id="lead" class="mmf-s2" novalidate>
@@ -214,8 +214,8 @@ const $=id=>document.getElementById(id);
 const S={p:null,city:'București',scooters:'',start:'',logo:null,mock:null,t0:0};
 const SC={brand:['30–99','100–199','200–299','300+','nu știu încă'],flota:['sub 30','30–99','100–299','300+']};
 const TXT={
- brand:{h:'Hai să-ți punem brandul <em>în mișcare.</em>',sub:'Curierii parcurg zilnic sute de kilometri prin oraș. Fiecare kilometru devine vizibilitate pentru brandul tău.',org:'Brandul *',ph:'Numele brandului',send:'vreau să ne auzim pentru ofertă →',sc:'Pe câte scutere vrei reclama?'},
- flota:{h:'Hai să-ți punem flota <em>la treabă.</em>',sub:'Curierii tăi parcurg oricum mii de kilometri prin oraș. Hai să-i transformăm într-un venit în plus.',org:'Firma sau flota *',ph:'Numele firmei',send:'vreau să aflu cât pot câștiga →',sc:'Câte scutere ai?'}};
+ brand:{h:'Hai să-ți punem brandul <em>în mișcare.</em>',sub:'Curierii parcurg zilnic mii de kilometri prin trafic. Te ajutăm să-i transformi în vizibilitate pentru brandul tău.',org:'Brandul *',ph:'Numele brandului',send:'vreau să ne auzim pentru ofertă →',sc:'Pe câte scutere vrei reclama?'},
+ flota:{h:'Pune-ți flota <em>la treabă.</em>',sub:'Curierii tăi parcurg oricum mii de kilometri prin oraș. Hai să-i transformăm într-un venit în plus.',org:'Firma sau flota *',ph:'Numele firmei',send:'vreau să aflu cât pot câștiga →',sc:'Câte scutere ai?'}};
 const F=$('lead'),E=$('ferr'),B=$('send');
 function chipGroup(g){g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b?'true':'false')});
  const n=g.dataset.name,v=b.dataset.v;S[n]=v;if(n==='city'){$('w-city').hidden=v!=='alt';if(v==='alt')setTimeout(()=>$('f-city').focus(),50);}err('');});}
