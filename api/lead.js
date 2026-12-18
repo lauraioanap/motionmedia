@@ -243,7 +243,7 @@ async function handleLead(req, res) {
     const brand = d.p === 'brand';
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px">
 <p style="margin:0 0 16px">Bună, ${esc(firstName(d.n))},</p>
-<p style="margin:0 0 16px">Am primit cererea ta. ${brand ? 'Revenim în cel mult o zi lucrătoare cu oferta pentru ' + esc(d.o) + '.' : 'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ' + esc(d.o) + '.'}</p>
+<p style="margin:0 0 16px">Am primit cererea ta. ${brand ? 'Revenim cât de repede putem cu oferta pentru ' + esc(d.o) + '.' : 'Revenim cât de repede putem cu o estimare pentru flota ' + esc(d.o) + '.'}</p>
 ${mock ? `<p style="margin:0 0 10px">Până atunci, uite cum ar arăta ${esc(d.o)} pe străzile orașului:</p><img src="cid:mock@mm" width="560" alt="Simulare: logo-ul tău pe scuter" style="max-width:100%;border-radius:10px;display:block;margin:0 0 8px"><p style="margin:0 0 16px;font-size:12px;color:#7A808C">Simulare orientativă. Macheta finală o facem împreună.</p>` : ''}
 <p style="margin:0 0 16px">Dacă vrei să stabilim deja când vorbim, alege până la 3 variante care ți se potrivesc:</p>
 <p style="margin:0 0 16px">${btn(`${SITE}/programare.html?t=${encodeURIComponent(tok)}`, 'alege când vorbim →')}</p>
@@ -375,7 +375,7 @@ async function handleSlots(req, res) {
     try {
       await transport().sendMail({
         from: { name: FROM_NAME, address: process.env.SMTP_USER }, to: d.e, subject: 'Am primit variantele tale — Motion Media',
-        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>Mulțumim! Am primit variantele tale pentru discuție:</p><ul>${slots.map((s) => `<li>${esc(slotLabel(s))}</li>`).join('')}</ul><p>Îți confirmăm una dintre ele în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar.</p><p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong></p>${LEGAL}</div>`,
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>Bună, ${esc(firstName(d.n))},</p><p>Mulțumim! Am primit variantele tale pentru discuție:</p><ul>${slots.map((s) => `<li>${esc(slotLabel(s))}</li>`).join('')}</ul><p>Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar.</p><p style="margin:24px 0 0">Cu drag,<br><strong>Echipa Motion Media</strong></p>${LEGAL}</div>`,
       });
     } catch (e) { console.error('slots ack failed', e && e.message); }
   }

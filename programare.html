@@ -65,7 +65,7 @@ textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;bor
  <div><p class="q">Vrei să ne spui ceva înainte? (opțional)</p><textarea id="note" maxlength="600" placeholder="ex.: Mă interesează în special zona de nord a orașului."></textarea></div>
  <p class="err" id="err" hidden></p>
  <button class="send" id="send" disabled>trimite variantele →</button>
- <p class="small">Alege până la 3 variante, în zile diferite. Îți confirmăm una dintre ele în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+ <p class="small">Alege până la 3 variante, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
 </div>
 <div id="done" class="ok" hidden><h2>ai prins <em>verde.</em></h2><p id="donep"></p></div>
 </main>
@@ -117,7 +117,7 @@ render();
 $('send').addEventListener('click',async()=>{if(!S.sel.length)return;const phone=needPh?$('ph').value.trim():'';if(needPh&&!isPh(phone)){err('Lasă-ne, te rog, un număr de telefon valid.');$('ph').focus();return;}const b=$('send'),l=b.textContent;b.disabled=true;b.textContent='se trimite…';
  try{const r=await fetch('/api/lead?a=slots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,slots:S.sel,mode:'telefon',phone,note:$('note').value.trim()})});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||r.status);
-  $('app').hidden=true;$('done').hidden=false;$('donep').textContent='Am primit '+(S.sel.length===1?'varianta ta':'cele '+S.sel.length+' variante')+'. Îți confirmăm una în cel mult o zi lucrătoare, iar invitația îți ajunge direct în calendar.';window.scrollTo({top:0,behavior:'smooth'});
+  $('app').hidden=true;$('done').hidden=false;$('donep').textContent='Am primit '+(S.sel.length===1?'varianta ta':'cele '+S.sel.length+' variante')+'. Îți confirmăm una cât de repede putem, iar invitația îți ajunge direct în calendar.';window.scrollTo({top:0,behavior:'smooth'});
  }catch(e){b.disabled=false;b.textContent=l;err(String(e.message)==='token'?'Linkul a expirat. Scrie-ne la office@motionmedia.ro și stabilim împreună.':'Nu am putut trimite variantele. Încearcă din nou sau scrie-ne la office@motionmedia.ro.');}
 });
 })();

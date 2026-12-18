@@ -62,6 +62,10 @@
 .mmf-drop input{position:absolute;width:1px;height:1px;opacity:0}
 .mmf-drop.drag{background:#CAD49A}
 .mmf-ph{display:block;cursor:pointer;border-radius:10px;overflow:hidden;width:100%;max-width:440px;align-self:center}.mmf-ph img{width:100%;height:auto;display:block;transition:transform .3s}@media(hover:hover){.mmf-ph:hover img{transform:scale(1.02)}}
+.mm-pers{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-12px}
+.mm-pbtn{font:500 15px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;color:#0B1626;background:transparent;border:1px solid #0B1626;border-radius:999px;padding:13px 24px;min-height:46px;cursor:pointer;transition:background .2s,border-color .2s}
+@media(hover:hover){.mm-pbtn:hover{background:#CAD49A;border-color:#CAD49A}}.mm-pbtn:focus-visible{outline:2px solid #0B1626;outline-offset:3px}
+.mm-pnote{font-size:13px;color:#5B6270;text-align:center}.mm-perr{font-size:14px;color:#B3261E;text-align:center}
 .mmf-prev{margin:0;display:flex;flex-direction:column;gap:8px}
 .mmf-prev canvas{width:100%;max-width:440px;margin:0 auto;height:auto;border-radius:10px;display:block;background:#EDEAE6}
 .mmf-prev figcaption{font-size:13px;color:#5B6270}
@@ -134,8 +138,9 @@
 <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(32px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; gap: 36px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6270"><br></span>
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(44px, 5.6vw, 90px); line-height: 0.95">unde stă&nbsp;<span style="font-family: &quot;Instrument Serif&quot;, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">reclama ta.</span></h2>
-<img src="img/scooter-aici.png" alt="Scuter de livrare pe care scrie logo-ul tău aici" style="width: 100%; max-width: 1000px; height: auto; display: block; border-radius: 8px; align-self: center; margin: 0 auto">
-<p style="margin: 0; font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.5; font-weight: 300; max-width: 720px; color: #5B6270">Curierii parcurg zilnic sute de kilometri prin oraș. Fiecare kilometru e o nouă ocazie să fii văzut.</p>
+<img id="viz-img" src="img/scooter-aici.png" alt="Scuter de livrare pe care scrie logo-ul tău aici" style="width: 100%; max-width: 1000px; height: auto; display: block; border-radius: 8px; align-self: center; margin: 0 auto">
+<div class="mm-pers"><button type="button" id="viz-btn" class="mm-pbtn">personalizează cu logo-ul tău</button><span id="viz-note" class="mm-pnote" hidden>Simulare orientativă. <button type="button" id="viz-rm" class="mmf-link">revino la imaginea inițială</button></span><span id="viz-err" class="mm-perr" hidden></span></div>
+<p style="margin: 0; font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.5; font-weight: 300; max-width: 720px; color: #5B6270">Curierii parcurg zilnic mii de kilometri prin oraș. Fiecare kilometru e o nouă ocazie să fii văzut.</p>
 </div>
 <nav aria-label="Secțiuni" style="flex: 1 1 220px; min-width: 200px; box-sizing: border-box; padding: clamp(32px, 6vw, 96px) 48px; display: flex; flex-direction: column; gap: 2px"><a href="#start" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>01&nbsp;&nbsp;start</span></a><a href="#oras" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>02&nbsp;&nbsp;orașul</span></a><a href="#idee" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>03&nbsp;&nbsp;ideea</span></a><a href="#vizual" aria-current="true" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #0B1626; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: #CAD49A; border: 1px solid #CAD49A"></span><span>04&nbsp;&nbsp;unde stă</span></a><a href="#pasi" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>05&nbsp;&nbsp;cum începi</span></a><a href="#contact" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #5B6270; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #5B6270"></span><span>06&nbsp;&nbsp;contact</span></a></nav>
 </section>
@@ -174,7 +179,6 @@
   <fieldset class="mmf-q" data-only="brand"><legend>Când vrei să începi?</legend><div class="mmf-chips" data-name="start"><button type="button" class="chip" data-v="luna asta" aria-pressed="false">luna asta</button><button type="button" class="chip" data-v="luna viitoare" aria-pressed="false">luna viitoare</button><button type="button" class="chip" data-v="în 2–3 luni" aria-pressed="false">în 2–3 luni</button><button type="button" class="chip" data-v="doar mă informez" aria-pressed="false">doar mă informez</button></div></fieldset>
   <div class="mmf-up" data-only="brand">
    <p class="mmf-upq">Vrei să vezi cum ar arăta brandul tău pe străzile orașului? <span>Atașează logo-ul aici.</span> <small>(opțional)</small></p>
-   <label for="f-logo" class="mmf-ph" id="mmf-ph"><img src="img/scooter-aici.png" alt="Scuter cu locul pentru logo-ul tău" width="820" height="500"></label>
    <figure class="mmf-prev" id="mmf-prev" hidden><canvas id="mmf-cv" width="1640" height="1000" aria-label="Simulare: logo-ul tău pe scuter"></canvas><figcaption>Simulare orientativă. Macheta finală o facem împreună. <button type="button" id="mmf-rm" class="mmf-link">șterge logo-ul</button></figcaption></figure>
    <label class="mmf-drop" id="mmf-drop"><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span id="mmf-dropt">alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB</span></label>
   </div>
@@ -268,18 +272,24 @@ async function render(a){
  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;x.beginPath();x.moveTo(437,193);x.lineTo(437,387);x.stroke();
 }
 async function onFile(file){
- if(!file)return;if(file.size>8*1024*1024){err('Fișierul e prea mare. Alege un logo de maximum 8 MB.');return;}
- if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){err('Acceptăm PNG, JPG, SVG sau WEBP.');return;}
+ const viz=S.src==='viz';S.src='form';const E2=m=>{if(viz){$('viz-err').textContent=m;$('viz-err').hidden=false;}else err(m);};
+ if(!file)return;$('viz-err').hidden=true;if(file.size>8*1024*1024){E2('Fișierul e prea mare. Alege un logo de maximum 8 MB.');return;}
+ if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){E2('Acceptăm PNG, JPG, SVG sau WEBP.');return;}
  try{const img=await loadImg(file),a=analyse(img);await render(a);
   S.logo=a.logo.toDataURL('image/png');S.mock=$('mmf-cv').toDataURL('image/jpeg',.86);S.logoName=file.name.slice(0,80);
-  $('mmf-prev').hidden=false;$('mmf-ph').hidden=true;$('mmf-dropt').textContent='✓ '+file.name+' · alege alt fișier';err('');
- }catch(e){err('Nu am putut citi imaginea. Încearcă un PNG sau JPG.');}
+  $('mmf-prev').hidden=false;$('mmf-dropt').textContent='✓ '+file.name+' · alege alt fișier';err('');
+  $('viz-img').src=S.mock;$('viz-btn').textContent='schimbă logo-ul';$('viz-note').hidden=false;
+ }catch(e){E2('Nu am putut citi imaginea. Încearcă un PNG sau JPG.');}
 }
 $('f-logo').addEventListener('change',e=>onFile(e.target.files[0]));
+const VIZ0=$('viz-img').getAttribute('src');
+function vizReset(){$('viz-img').src=VIZ0;$('viz-btn').textContent='personalizează cu logo-ul tău';$('viz-note').hidden=true;$('viz-err').hidden=true;}
+$('viz-btn').addEventListener('click',()=>{S.src='viz';$('f-logo').value='';$('f-logo').click();});
+$('viz-rm').addEventListener('click',()=>$('mmf-rm').click());
 const dz=$('mmf-drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));
 ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('drag')}));
 dz.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
-$('mmf-rm').addEventListener('click',()=>{S.logo=S.mock=null;$('f-logo').value='';$('mmf-prev').hidden=true;$('mmf-ph').hidden=false;$('mmf-dropt').textContent='alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB';});
+$('mmf-rm').addEventListener('click',()=>{S.logo=S.mock=null;$('f-logo').value='';$('mmf-prev').hidden=true;vizReset();$('mmf-dropt').textContent='alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB';});
 
 /* ---------- submit ---------- */
 const isMail=c=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c),isPhone=c=>{const n=c.replace(/[^0-9]/g,'');return /^[+0-9 ()./-]+$/.test(c)&&n.length>=9&&n.length<=15};
@@ -298,7 +308,7 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
   F.hidden=true;$('mmf-sw').hidden=true;$('sent').hidden=false;
-  let m=S.p==='brand'?'Revenim în cel mult o zi lucrătoare cu oferta potrivită pentru tine.':'Revenim în cel mult o zi lucrătoare cu o estimare pentru flota ta.';
+  let m=S.p==='brand'?'Revenim cât de repede putem cu oferta potrivită pentru tine.':'Revenim cât de repede putem cu o estimare pentru flota ta.';
   if(data.mockup){m+=isMail(c)?' Simularea cu logo-ul tău ți-am trimis-o și pe e-mail.':' Păstrează simularea de mai jos, o discutăm împreună.';$('sent-img').src=data.mockup;$('sent-img').hidden=false;}
   $('sent-p').textContent=m;if(j.t){const a=$('sent-cal');a.href='programare.html?t='+encodeURIComponent(j.t);a.hidden=false;}$('sent').scrollIntoView({behavior:'smooth',block:'start'});
   try{window.dispatchEvent(new CustomEvent('mm:lead',{detail:{profile:data.profile}}))}catch(_){}
