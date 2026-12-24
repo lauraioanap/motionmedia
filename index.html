@@ -9,6 +9,7 @@
 @font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 </style>
+<script>(function(){try{var s=localStorage.getItem("mm-lang"),L=["ro","en","fr","es","hi"],l=s;if(!l||L.indexOf(l)<0){l="en";var n=navigator.languages||[navigator.language||"ro"];for(var i=0;i<n.length;i++){var c=String(n[i]).toLowerCase().slice(0,2);if(L.indexOf(c)>=0){l=c;break}}}if(l!=="ro"){document.documentElement.classList.add("i18n-wait");setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script><style>html.i18n-wait body{visibility:hidden}</style>
 <style>body{margin:0;font-family:'Inter Tight',sans-serif} html{scroll-behavior:smooth} a{color:inherit} a:hover{opacity:0.75} input::placeholder{color:#9AA0AA} input:focus{border-bottom-width:2px !important} input:invalid:focus{border-bottom-color:#B3261E !important} #send:disabled{cursor:wait} img{max-width:100%} @media (max-width:760px){ #start > div{justify-content:flex-start !important;padding-top:calc(50svh - 20px) !important;padding-bottom:72px !important;gap:44px !important} #heroline{gap:10px !important} #start > div > p{margin-top:44px !important} #heroline{flex-wrap:nowrap !important;gap:12px !important;min-height:0 !important} #heroline > span{font-size:34px !important;white-space:nowrap !important;flex:none} #heroline > div{flex:1 1 auto;min-width:0;gap:6px !important} #heroline > div > span{white-space:normal !important;line-height:1.05 !important} #heroline > div > span:nth-child(2){font-size:min(14px,3.6vw) !important;white-space:nowrap !important;overflow:visible;min-height:2.1em;display:flex;align-items:center} #heroline > div > span:nth-child(1),#heroline > div > span:nth-child(3){font-size:11px !important;height:1.1em;white-space:nowrap !important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)} #steps{grid-template-columns:1fr !important;gap:32px !important}   #vizual img{width:124% !important;max-width:none !important;height:auto !important;margin-left:-10% !important} #start{min-height:100svh !important} section h2{font-size:clamp(36px,10vw,44px) !important}  } section nav{display:none !important} section{min-height:0 !important} section > div{padding-top:clamp(64px,8vw,120px) !important;padding-bottom:clamp(64px,8vw,120px) !important} #start{min-height:100vh !important;min-height:100svh !important} #start > div{justify-content:flex-start !important;padding-top:calc(min(100vh,860px) / 2 - 70px) !important} html,body{overflow-x:hidden} @media (max-width:760px){ section *{max-width:100% !important; box-sizing:border-box} section nav{display:none !important} section [style*='nowrap']{white-space:normal !important} section p[style*='width']{width:auto !important} section{min-height:0 !important} section > div{padding:56px 24px !important} section [style*='grid-template-columns']{grid-template-columns:1fr !important} }</style>
 <style>.mm-lede{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.5;font-weight:300;max-width:640px;color:#5B6270}
 .mmf{max-width:760px;width:100%;display:flex;flex-direction:column;gap:20px}
@@ -196,7 +197,7 @@
    <label class="mmf-drop" id="mmf-drop"><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span id="mmf-dropt">alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB</span></label>
   </div>
   <fieldset class="mmf-ok"><legend class="mmf-sr">Acorduri obligatorii</legend>
-   <label class="mmf-cb"><input type="checkbox" name="okTerms" id="ok-terms"><span>Accept <a href="termeni.html" target="_blank" rel="noopener">Termenii și condițiile</a> și am citit <a href="confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>. *</span></label>
+   <label class="mmf-cb"><input type="checkbox" name="okTerms" id="ok-terms"><span><span data-k="Accept|form">Accept</span> <a href="termeni.html" target="_blank" rel="noopener">Termenii și condițiile</a> și am citit <a href="confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>. *</span></label>
    <label class="mmf-cb"><input type="checkbox" name="okContact" id="ok-contact"><span>Sunt de acord să fiu contactat de Motion Media în legătură cu această cerere. *</span></label>
   </fieldset>
   <p id="ferr" class="mmf-err" role="alert" hidden></p>
@@ -317,7 +318,7 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
  const oks=['ok-terms','ok-contact'];F.querySelectorAll('.mmf-cb').forEach(l=>l.classList.remove('bad'));
  const miss=oks.filter(i=>!$(i).checked);if(miss.length){miss.forEach(i=>$(i).closest('.mmf-cb').classList.add('bad'));$(miss[0]).focus();return err('Bifează, te rog, ambele acorduri ca să putem trimite cererea.');}
  const data={profile:S.p,name:v('name'),org:v('org'),contact:c,city:S.city==='alt'?v('cityOther'):'București',scooters:S.scooters,start:S.p==='brand'?S.start:'',
-  logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:'',consents:{terms:true,privacy:true,contact:true,termsVersion:'2026-12-11',privacyVersion:'2026-12-11'}};
+  logo:S.p==='brand'?S.logo:null,logoName:S.p==='brand'?S.logoName:null,mockup:S.p==='brand'?S.mock:null,elapsed:Date.now()-S.t0,website:'',lang:(window.MM_lang?MM_lang():'ro'),consents:{terms:true,privacy:true,contact:true,termsVersion:'2026-12-11',privacyVersion:'2026-12-11'}};
  const lbl=B.textContent;B.disabled=true;B.textContent='se trimite…';
  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
@@ -342,7 +343,7 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
   hl.style.setProperty('flex-wrap','nowrap','important');
   const gap=parseFloat(getComputedStyle(hl).columnGap)||12;
   cv.font="italic 400 100px 'Instrument Serif', serif";
-  const longest=Math.max(...W.map(t=>cv.measureText(t).width))/100;
+  const tw=t=>window.MM_tr?MM_tr(t):t;const longest=Math.max(...W.concat(['zi de zi. peste tot.']).map(t=>cv.measureText(tw(t)).width))/100;
   if(brand.dataset.fs===undefined)brand.dataset.fs=brand.style.fontSize;brand.style.setProperty('font-size',brand.dataset.fs);let bs=parseFloat(getComputedStyle(brand).fontSize);
   let av=hl.clientWidth-brand.getBoundingClientRect().width-gap-4;
   while(av/longest<12&&bs>24){bs-=1;brand.style.setProperty('font-size',bs+'px','important');av=hl.clientWidth-brand.getBoundingClientRect().width-gap-4;}
@@ -359,7 +360,7 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
   const cur=parseFloat(getComputedStyle(box).paddingTop)||0,r=hl.getBoundingClientRect(),mid=r.top+scrollY+r.height/2;
   box.style.setProperty('padding-top',Math.max(80,cur+(VH/2-mid))+'px','important');
  }
- fit();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);let t;addEventListener('resize',()=>{if(innerWidth===lastW)return;clearTimeout(t);t=setTimeout(fit,80)});
+ fit();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);let t;addEventListener('mm:lang',()=>{lastW=0;fit()});addEventListener('resize',()=>{if(innerWidth===lastW)return;clearTimeout(t);t=setTimeout(fit,80)});
  const bar=document.getElementById('mm-bar'),cta=document.getElementById('hero-cta'),contact=document.getElementById('contact');
  if(bar&&cta&&'IntersectionObserver'in window){
   let past=false,inC=false;const upd=()=>{const on=past&&!inC;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1);};
@@ -367,4 +368,4 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();err('');
   if(contact)new IntersectionObserver(e=>{inC=e[0].isIntersecting;upd();},{threshold:0.15}).observe(contact);
  }
 })();
-</script><script src="consent.js"></script></body></html>
+</script><script src="i18n.js"></script><script src="consent.js"></script></body></html>

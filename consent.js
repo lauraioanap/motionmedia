@@ -73,7 +73,7 @@
       + '<div class="opt">'
       + '<label><input type="checkbox" checked disabled><span><b>Necesare</b>Țin minte alegerea ta. Mereu active.</span></label>'
       + (needAnalytics ? '<label><input type="checkbox" id="mmck-a"><span><b>Analiză</b>Google Analytics: câte persoane vizitează site-ul și ce pagini citesc.</span></label>' : '')
-      + (needMarketing ? '<label><input type="checkbox" id="mmck-m"><span><b>Marketing</b>' + [CFG.meta && 'Meta (Facebook, Instagram)', CFG.tiktok && 'TikTok', CFG.linkedin && 'LinkedIn'].filter(Boolean).join(', ') + ': măsurăm reclamele și îți putem arăta reclame Motion Media pe aceste platforme.</span></label>' : '')
+      + (needMarketing ? '<label><input type="checkbox" id="mmck-m"><span><b>Marketing</b>' + [CFG.meta && 'Meta (Facebook, Instagram)', CFG.tiktok && 'TikTok', CFG.linkedin && 'LinkedIn'].filter(Boolean).join(', ') + '<span>: măsurăm reclamele și îți putem arăta reclame Motion Media pe aceste platforme.</span></span></label>' : '')
       + '</div>'
       + '<div class="r"><button type="button" class="n">Refuz</button><button type="button" class="s">Setări</button><button type="button" class="y">Accept</button></div></div>');
     document.body.appendChild(b);

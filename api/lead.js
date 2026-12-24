@@ -205,7 +205,7 @@ async function handleLead(req, res) {
   const tag = d.p === 'brand' ? '[BRAND]' : '[FLOTĂ]';
   const rows = [
     ['Profil', d.p === 'brand' ? 'Brand' : 'Flotă de scutere'], ['Nume', d.n], [d.p === 'brand' ? 'Brand' : 'Firmă / flotă', d.o],
-    ['Contact', d.k], ['Oraș', d.c], ['Scutere', d.s], ['Start', d.st], ['Logo', logo ? 'atașat, cu simularea' : ''],
+    ['Contact', d.k], ['Oraș', d.c], ['Scutere', d.s], ['Start', d.st], ['Logo', logo ? 'atașat, cu simularea' : ''], ['Limba site-ului', { ro: 'română', en: 'engleză', fr: 'franceză', es: 'spaniolă', hi: 'hindi' }[String(b.lang || '').slice(0, 2)] || ''],
     ['Acorduri', `Termeni și condiții (v. ${clean(cs.termsVersion, 12) || '-'}), Politica de confidențialitate (v. ${clean(cs.privacyVersion, 12) || '-'}), acord de contactare — bifate pe ${when}`],
   ];
 
