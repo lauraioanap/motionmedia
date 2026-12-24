@@ -41,17 +41,18 @@
 .mmf-h{margin:6px 0 0;font-weight:500;letter-spacing:-.035em;font-size:clamp(26px,6.6vw,40px);line-height:1}
 .mmf-grid{display:grid;grid-template-columns:1fr;gap:22px}
 @media(min-width:640px){.mmf-grid{grid-template-columns:1fr 1fr}.mmf-wide{grid-column:1/-1}}
-.mmf-f{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#5B6270}
-.mmf-f input{font:inherit;font-size:16px;color:#0B1626;background:transparent;border:0;border-bottom:1px solid #0B1626;border-radius:0;padding:10px 0;min-height:44px;outline:none;-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box}
+.mmf-f{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500;color:#0B1626}
+.mmf-f input{font:inherit;font-weight:400;font-size:16px;color:#0B1626;background:transparent;border:0;border-bottom:1px solid #0B1626;border-radius:0;padding:10px 0;min-height:44px;outline:none;-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box}
 .mmf-f input:focus{border-bottom:2px solid #0B1626;padding-bottom:9px}
 .mmf-f input[aria-invalid=true]{border-bottom-color:#B3261E}
 .mmf-f input::placeholder{color:#9AA0AA}
 .mmf-hint{font-size:13px;color:#7A808C;font-style:italic;font-family:'Instrument Serif',serif;font-size:16px}
 .mmf-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}
-.mmf-q legend{padding:0;margin-bottom:12px;font-size:14px;color:#5B6270}
+.mmf-q legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500;color:#0B1626}
 .mmf-chips{display:flex;flex-wrap:wrap;gap:10px}
-.mmf .chip{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0B1626;background:transparent;color:#0B1626;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.mmf .chip{font:inherit;font-weight:400;font-size:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0B1626;background:transparent;color:#0B1626;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .mmf .chip.on{background:#0B1626;color:#EDEAE6}
+@media(hover:hover){.chip:not(.on):hover{background:#CAD49A;border-color:#CAD49A}.mmf-send:not(:disabled):hover{background:#D6DFA9}}
 .mmf-city{margin-top:4px}
 .mmf-up{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px dashed #9AA0AA;border-radius:14px}
 .mmf-upq{margin:0;font-size:16px;line-height:1.45;color:#0B1626}
@@ -69,7 +70,7 @@
 @media(max-width:760px){.mm-stats{grid-template-columns:1fr;gap:0}.mm-stats div{flex-direction:row;align-items:baseline;gap:14px;padding:14px 0}.mm-stats b{font-size:32px;flex:none}}
 .mm-bar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px clamp(16px,4vw,48px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(11,22,38,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #1E2A3C;transform:translateY(-110%);transition:transform .28s ease}
 .mm-bar.on{transform:none}.mm-bar img{width:88px;height:auto;display:block}
-.mm-bar a.c{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:15px;letter-spacing:-.01em;color:#0B1626;background:#CAD49A;padding:11px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.mm-bar a.c{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:15px;letter-spacing:-.01em;color:#2B3647;background:#CAD49A;padding:11px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.mm-bar{transition:none}}
 .mm-pers{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-12px}
 .mm-pbtn{font:500 15px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;color:#0B1626;background:transparent;border:1px solid #0B1626;border-radius:999px;padding:13px 24px;min-height:46px;cursor:pointer;transition:background .2s,border-color .2s}
@@ -86,8 +87,9 @@
 .mmf-cb a{color:#0B1626}
 .mmf-cb.bad span{color:#B3261E}
 .mmf-err{margin:0;font-size:14px;color:#B3261E}
-.mmf-send{align-self:stretch;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:16px;letter-spacing:-.01em;color:#0B1626;background:#CAD49A;border:0;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:52px}
+.mmf-send{align-self:stretch;font-family:'Inter Tight',sans-serif;font-weight:500;font-size:16px;letter-spacing:-.01em;color:#2B3647;background:#CAD49A;border:0;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:52px}
 @media(min-width:640px){.mmf-send{align-self:flex-start}}
+.mmf-mocknote{margin:-8px 0 0;font-size:14px;color:#3E6B2E}
 .mmf-send:disabled{opacity:.6;cursor:wait}
 .mmf-legal{margin:-10px 0 0;font-size:12.5px;line-height:1.5;color:#7A808C;max-width:60ch}
 .mmf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -115,7 +117,7 @@
 </div>
 </div>
 <p style="margin: 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; font-weight: 300; max-width: 680px; color: #A9B2C0; ">Transformăm kilometrii livratorilor în vizibilitate pentru brandul tău.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="#contact" style="align-self: flex-start; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #0B1626; background: #CAD49A; padding: 14px 22px; text-decoration: none; border-radius: 999px" id="hero-cta">cere oferta →</a><a href="#idee" style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #EDEAE6; padding: 14px 6px; text-decoration: none">cum funcționează ↓</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="#contact" style="align-self: flex-start; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #2B3647; background: #CAD49A; padding: 14px 22px; text-decoration: none; border-radius: 999px" id="hero-cta">cere oferta →</a><a href="#idee" style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #EDEAE6; padding: 14px 6px; text-decoration: none">cum funcționează ↓</a></div>
 </div>
 <nav aria-label="Secțiuni" style="flex: 1 1 220px; min-width: 200px; box-sizing: border-box; padding: clamp(32px, 6vw, 96px) 48px; display: flex; flex-direction: column; gap: 2px"><a href="#start" aria-current="true" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #EDEAE6; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: #CAD49A; border: 1px solid #CAD49A"></span><span>01&nbsp;&nbsp;start</span></a><a href="#oras" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>02&nbsp;&nbsp;orașul</span></a><a href="#idee" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>03&nbsp;&nbsp;ideea</span></a><a href="#vizual" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>04&nbsp;&nbsp;unde stă</span></a><a href="#pasi" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>05&nbsp;&nbsp;cum începi</span></a><a href="#contact" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>06&nbsp;&nbsp;contact</span></a></nav>
 </section>
@@ -132,14 +134,14 @@
 <div style="display: flex; flex-direction: column; gap: 24px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">Ideea</span>
 <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(44px, 5.6vw, 90px); line-height: 0.95">orașul stă pe loc. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #CAD49A">curierii, nu.</span></h2>
-<div class="mm-stats"><div><b>300+</b><span>scutere active</span></div><div><b>până la 11 h</b><span>pe zi în trafic</span></div><div><b>4</b><span>orașe: București, Iași, Cluj-Napoca, Constanța</span></div></div>
+<div class="mm-stats"><div><b>300+</b><span>scutere active</span></div><div><b>până la 11 h</b><span>pe zi în trafic</span></div><div><b>4 orașe</b><span>București, Iași, Cluj-Napoca, Constanța</span></div></div>
 <p style="margin: 0; max-width: 760px; font-size: clamp(14.5px, 1.1vw, 17px); line-height: 1.5; font-weight: 300; color: #A9B2C0">Fiecare kilometru parcurs de curieri devine vizibilitate pentru brandul tău, chiar acolo unde se află publicul tău. Iată ce face ea și un panou static nu poate:</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; gap: 16px">
 <div style="background: #1D2C47; border-radius: 8px; padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">01</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05; color: #EDEAE6">tot orașul, nu o intersecție.</div><div style="font-size: clamp(14px, 1vw, 15.5px); line-height: 1.5; color: #A9B2C0">Același buget, sute de scutere în loc de un panou.</div></div>
 <div style="background: #1D2C47; border-radius: 8px; padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">02</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05; color: #EDEAE6">mai multe audiențe, o singură campanie.</div><div style="font-size: clamp(14px, 1vw, 15.5px); line-height: 1.5; color: #A9B2C0">Șoferi, pietoni, terase, birouri.</div></div>
 <div style="background: #1D2C47; border-radius: 8px; padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">03</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05; color: #EDEAE6">lucrează și în pauză.</div><div style="font-size: clamp(14px, 1vw, 15.5px); line-height: 1.5; color: #A9B2C0">Între livrări, scuterul e parcat în fața mall-urilor, restaurantelor sau birourilor. Reclama nu ia pauză, ba chiar prinde o poziționare și mai bună.</div></div>
-<div style="background: #1D2C47; border-radius: 8px; padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">04</span><div style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05; color: #EDEAE6">plătești pe ce se vede.</div><div style="font-size: clamp(14px, 1vw, 15.5px); line-height: 1.5; color: #A9B2C0">Raport GPS lunar: kilometrii, ore, zone acoperite. Știi exact în ce ai investit.</div></div>
+<div style="background: #1D2C47; border-radius: 8px; padding: clamp(24px, 2.4vw, 36px); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #CAD49A">04</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05; color: #EDEAE6">plătești pe ce se vede.</div><div style="font-size: clamp(14px, 1vw, 15.5px); line-height: 1.5; color: #A9B2C0">Raport GPS lunar: kilometrii, ore, zone acoperite. Știi exact în ce ai investit.</div></div>
 </div>
 
 </div>
@@ -164,7 +166,7 @@
 <div style="display: flex; flex-direction: column; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 28px; border: 1px solid #CAD49A; color: #CAD49A; display: flex; align-items: center; justify-content: center; font-size: 14px">02</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05">vezi cum arată.</div><div style="font-size: clamp(14px, 1.05vw, 16px); color: #A9B2C0; line-height: 1.45">Îți trimitem gratuit o simulare cu logo-ul tău, înainte să semnezi ceva.</div></div>
 <div style="display: flex; flex-direction: column; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 28px; border: 1px solid #CAD49A; color: #CAD49A; display: flex; align-items: center; justify-content: center; font-size: 14px">03</span><div style="font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.045em; font-size: clamp(28px, 2.4vw, 38px); line-height: 1.05">pornim motoarele.</div><div style="font-size: clamp(14px, 1.05vw, 16px); color: #A9B2C0; line-height: 1.45">Ne ocupăm de print, montaj și GPS. În 7 zile, brandul tău e în mișcare.</div></div>
 </div>
-<a href="#contact" style="align-self: flex-start; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #0B1626; background: #CAD49A; padding: 14px 22px; text-decoration: none; border-radius: 999px">pornim?</a>
+<a href="#contact" style="align-self: flex-start; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: #2B3647; background: #CAD49A; padding: 14px 22px; text-decoration: none; border-radius: 999px">pornim?</a>
 </div>
 <nav aria-label="Secțiuni" style="flex: 1 1 220px; min-width: 200px; box-sizing: border-box; padding: clamp(32px, 6vw, 96px) 48px; display: flex; flex-direction: column; gap: 2px"><a href="#start" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>01&nbsp;&nbsp;start</span></a><a href="#oras" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>02&nbsp;&nbsp;orașul</span></a><a href="#idee" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>03&nbsp;&nbsp;ideea</span></a><a href="#vizual" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>04&nbsp;&nbsp;unde stă</span></a><a href="#pasi" aria-current="true" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #EDEAE6; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: #CAD49A; border: 1px solid #CAD49A"></span><span>05&nbsp;&nbsp;cum începi</span></a><a href="#contact" style="display: flex; gap: 14px; align-items: center; min-height: 44px; text-decoration: none; color: #A9B2C0; font-size: 14px"><span style="width: 9px; height: 9px; border-radius: 5px; background: transparent; border: 1px solid #A9B2C0"></span><span>06&nbsp;&nbsp;contact</span></a></nav>
 </section>
@@ -187,8 +189,8 @@
   <fieldset class="mmf-q"><legend>Orașul</legend><div class="mmf-chips" data-name="city"><button type="button" class="chip on" data-v="București" aria-pressed="true">București</button><button type="button" class="chip" data-v="alt" aria-pressed="false">alt oraș</button></div>
    <label class="mmf-f mmf-city" id="w-city" hidden>Care oraș?<input type="text" name="cityOther" id="f-city" placeholder="ex.: Cluj-Napoca" maxlength="60" autocomplete="address-level2"></label></fieldset>
   <fieldset class="mmf-q"><legend id="l-sc">Câte scutere?</legend><div class="mmf-chips" data-name="scooters" id="c-sc"></div></fieldset>
-  <fieldset class="mmf-q" data-only="brand"><legend>Când vrei să începi?</legend><div class="mmf-chips" data-name="start"><button type="button" class="chip" data-v="luna asta" aria-pressed="false">luna asta</button><button type="button" class="chip" data-v="luna viitoare" aria-pressed="false">luna viitoare</button><button type="button" class="chip" data-v="în 2–3 luni" aria-pressed="false">în 2–3 luni</button><button type="button" class="chip" data-v="doar mă informez" aria-pressed="false">doar mă informez</button></div></fieldset>
-  <div class="mmf-up" data-only="brand">
+  <fieldset class="mmf-q" data-only="brand"><legend>Când vrei să începi?</legend><div class="mmf-chips" data-name="start"><button type="button" class="chip" data-v="luna asta" aria-pressed="false">luna asta</button><button type="button" class="chip" data-v="luna viitoare" aria-pressed="false">luna viitoare</button><button type="button" class="chip" data-v="în 2–3 luni" aria-pressed="false">în 2 – 3 luni</button><button type="button" class="chip" data-v="doar mă informez" aria-pressed="false">doar mă informez</button></div></fieldset>
+  <div class="mmf-up" data-only="brand" style="display:none">
    <p class="mmf-upq">Vrei să vezi cum ar arăta brandul tău pe străzile orașului? <span>Atașează logo-ul aici.</span> <small>(opțional)</small></p>
    <figure class="mmf-prev" id="mmf-prev" hidden><canvas id="mmf-cv" width="1640" height="1000" aria-label="Simulare: logo-ul tău pe scuter"></canvas><figcaption>Simulare orientativă. Macheta finală o facem împreună. <button type="button" id="mmf-rm" class="mmf-link">șterge logo-ul</button></figcaption></figure>
    <label class="mmf-drop" id="mmf-drop"><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span id="mmf-dropt">alege logo-ul · PNG, JPG, SVG sau WEBP, maximum 8 MB</span></label>
@@ -198,7 +200,8 @@
    <label class="mmf-cb"><input type="checkbox" name="okContact" id="ok-contact"><span>Sunt de acord să fiu contactat de Motion Media în legătură cu această cerere. *</span></label>
   </fieldset>
   <p id="ferr" class="mmf-err" role="alert" hidden></p>
-  <button type="submit" id="send" class="mmf-send">vreau să ne auzim pentru ofertă →</button>
+  <p class="mmf-mocknote" id="mmf-mocknote" data-only="brand" hidden>✓ Simularea cu logo-ul tău se trimite împreună cu cererea.</p>
+  <button type="submit" id="send" class="mmf-send">cere oferta →</button>
   <p class="mmf-legal">Câmpurile marcate cu * sunt obligatorii.</p>
  </form>
  <div id="sent" class="mmf-sent" hidden><div class="mmf-sentbox"><div class="mmf-sentt">ai prins <em>verde.</em></div><p id="sent-p"></p><a id="sent-cal" class="mmf-cal" hidden>programează o discuție →</a><img id="sent-img" alt="Simularea cu logo-ul tău pe scuter" hidden></div></div>
@@ -231,7 +234,7 @@ const $=id=>document.getElementById(id);
 const S={p:null,city:'București',scooters:'',start:'',logo:null,mock:null,t0:0};
 const SC={brand:['30–99','100–199','200–299','300+','nu știu încă'],flota:['sub 30','30–99','100–299','300+']};
 const TXT={
- brand:{h:'Hai să-ți punem brandul <em>în mișcare.</em>',sub:'Curierii parcurg zilnic mii de kilometri prin trafic. Te ajutăm să-i transformi în vizibilitate pentru brandul tău.',org:'Brandul *',ph:'Numele brandului',send:'vreau să ne auzim pentru ofertă →',sc:'Pe câte scutere vrei reclama?'},
+ brand:{h:'Hai să-ți punem brandul <em>în mișcare.</em>',sub:'Curierii parcurg zilnic mii de kilometri prin trafic. Te ajutăm să-i transformi în vizibilitate pentru brandul tău.',org:'Brandul *',ph:'Numele brandului',send:'cere oferta →',sc:'Pe câte scutere vrei reclama?'},
  flota:{h:'Pune-ți flota <em>la treabă.</em>',sub:'Curierii tăi parcurg oricum mii de kilometri prin oraș. Hai să-i transformăm într-un venit în plus.',org:'Firma sau flota *',ph:'Numele firmei',send:'vreau să aflu cât pot câștiga →',sc:'Câte scutere ai?'}};
 const F=$('lead'),E=$('ferr'),B=$('send');
 function chipGroup(g){g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b?'true':'false')});
@@ -240,8 +243,8 @@ document.querySelectorAll('#mmf .mmf-chips').forEach(chipGroup);
 function setProfile(p,anim){
  if(S.p===p)return;S.scooters='';S.p=p;const t=TXT[p];
  const apply=()=>{$('mmf-h').innerHTML=t.h;$('mmf-sub').textContent=t.sub;$('l-org').textContent=t.org;$('f-org').placeholder=t.ph;B.textContent=t.send;$('l-sc').textContent=t.sc;
-  $('c-sc').innerHTML=SC[p].map(v=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="false">'+v+'</button>').join('');
-  F.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==p);err('');F.classList.remove('sw');};
+  $('c-sc').innerHTML=SC[p].map(v=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="false">'+v.replace(/–/g,' – ')+'</button>').join('');
+  F.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==p||(el.id==='mmf-mocknote'&&!el.dataset.has));err('');F.classList.remove('sw');};
  $('mmf-sw').dataset.p=p;document.querySelectorAll('.mmf-swb').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p?'true':'false'));
  if(anim){F.classList.add('sw');setTimeout(apply,180);}else apply();
 }
@@ -289,12 +292,12 @@ async function onFile(file){
  try{const img=await loadImg(file),a=analyse(img);await render(a);
   S.logo=a.logo.toDataURL('image/png');S.mock=$('mmf-cv').toDataURL('image/jpeg',.86);S.logoName=file.name.slice(0,80);
   $('mmf-prev').hidden=false;$('mmf-dropt').textContent='✓ '+file.name+' · alege alt fișier';err('');
-  $('viz-img').removeAttribute('srcset');$('viz-img').src=S.mock;$('viz-btn').textContent='schimbă logo-ul';$('viz-note').hidden=false;
+  $('viz-img').removeAttribute('srcset');$('viz-img').src=S.mock;$('viz-btn').textContent='schimbă logo-ul';$('mmf-mocknote').dataset.has='1';$('mmf-mocknote').hidden=S.p!=='brand';$('viz-note').hidden=false;
  }catch(e){E2('Nu am putut citi imaginea. Încearcă un PNG sau JPG.');}
 }
 $('f-logo').addEventListener('change',e=>onFile(e.target.files[0]));
 const VIZ0=$('viz-img').getAttribute('src'),VIZSET=$('viz-img').getAttribute('srcset');
-function vizReset(){$('viz-img').setAttribute('srcset',VIZSET);$('viz-img').src=VIZ0;$('viz-btn').textContent='personalizează cu logo-ul tău';$('viz-note').hidden=true;$('viz-err').hidden=true;}
+function vizReset(){delete $('mmf-mocknote').dataset.has;$('mmf-mocknote').hidden=true;$('viz-img').setAttribute('srcset',VIZSET);$('viz-img').src=VIZ0;$('viz-btn').textContent='personalizează cu logo-ul tău';$('viz-note').hidden=true;$('viz-err').hidden=true;}
 $('viz-btn').addEventListener('click',()=>{S.src='viz';$('f-logo').value='';$('f-logo').click();});
 $('viz-rm').addEventListener('click',()=>$('mmf-rm').click());
 const dz=$('mmf-drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));
