@@ -9,6 +9,8 @@
 //   GCAL_CLIENT_ID, GCAL_CLIENT_SECRET, GCAL_REFRESH_TOKEN  (opțional) Google Calendar API:
 //                   la confirmare se creează automat evenimentul cu Google Meet și invitația către client
 //   GCAL_CALENDAR_ID (opțional) implicit 'primary' (calendarul contului care a dat acces)
+//   SHEET_WEBHOOK, SHEET_SECRET (opționale) Google Apps Script (scripts/google-sheet.gs):
+//                   copie a fiecărei cereri într-un Google Sheet + reamintire automată după 48 h
 
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
@@ -100,7 +102,7 @@ const T = {
     sMock: (o) => `${o}, uite-ți brandul în mișcare`, sGot: 'Am primit cererea ta — Motion Media',
     sAck: 'Am primit variantele tale — Motion Media', ack1: 'Mulțumim! Am primit variantele tale pentru discuție:', ack2: 'Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar.',
     at: (h) => `ora ${h}`, tz: '(ora României), 30 de minute', video: 'Discuție video', phone: 'Apel telefonic', sOk: (o, l) => `Confirmat: Motion Media × ${o}, ${l}`,
-    okMsg: (l) => `Ne auzim ${l}. Invitația îți ajunge și în calendar.`, weCall: (p) => `Te sunăm noi la ${p}.`, role: 'Co-Founder · Motion Media' },
+    okMsg: (l) => `Ne auzim ${l}. Invitația îți ajunge și în calendar.`, rSubj: (o) => `Mai avem nevoie de un detaliu pentru ${o}`, r1: 'Ți-am trimis acum două zile simularea și invitația la o discuție. Ca să putem stabili detaliile campaniei, alege, te rog, minimum 3 intervale orare în care ai fi disponibil:', r2: 'Dacă între timp ți s-au schimbat planurile, ignoră acest mesaj. Nu îți mai scriem pe acest subiect.', weCall: (p) => `Te sunăm noi la ${p}.`, role: 'Co-Founder · Motion Media' },
   en: { hi: (n) => `Hi ${n},`, gotB: (o) => `Thank you, we've received your request. We'll get back to you with an offer for ${o} as soon as we can.`, gotF: (o) => `Thank you, we've received your request. We'll get back to you with an estimate for ${o} as soon as we can.`,
     mock: (o) => `In the meantime, here's how ${o} could look on the city's streets:`, mockAlt: 'Preview: your logo on a scooter', mockNote: "Preview only. We'll design the final artwork together.",
     call: "Let's have a quick call to go over the details and tailor the campaign to your goals. Please choose at least 3 time slots that work for you:", btn: 'schedule a call →',
@@ -108,7 +110,7 @@ const T = {
     sMock: (o) => `${o}, here's your brand on the move`, sGot: "We've received your request — Motion Media",
     sAck: "We've received your time slots — Motion Media", ack1: "Thank you! We've received your proposed time slots:", ack2: "We'll confirm one of them as soon as we can, and the invitation will go straight to your calendar.",
     at: (h) => `at ${h}`, tz: '(Romania time), 30 minutes', video: 'Video call', phone: 'Phone call', sOk: (o, l) => `Confirmed: Motion Media × ${o}, ${l}`,
-    okMsg: (l) => `Talk to you on ${l}. The invitation is also in your calendar.`, weCall: (p) => `We'll call you at ${p}.`, role: 'Co-Founder · Motion Media' },
+    okMsg: (l) => `Talk to you on ${l}. The invitation is also in your calendar.`, rSubj: (o) => `One more detail for ${o}`, r1: 'Two days ago we sent you the preview and an invitation to a quick call. To set up the details of the campaign, please choose at least 3 time slots that work for you:', r2: "If your plans have changed in the meantime, just ignore this email. We won't write to you about this again.", weCall: (p) => `We'll call you at ${p}.`, role: 'Co-Founder · Motion Media' },
   fr: { hi: (n) => `Bonjour ${n},`, gotB: (o) => `Merci, nous avons bien reçu votre demande. Nous revenons vers vous au plus vite avec une offre pour ${o}.`, gotF: (o) => `Merci, nous avons bien reçu votre demande. Nous revenons vers vous au plus vite avec une estimation pour ${o}.`,
     mock: (o) => `En attendant, voici à quoi pourrait ressembler ${o} dans les rues de la ville :`, mockAlt: 'Simulation : votre logo sur un scooter', mockNote: 'Simulation indicative. La maquette finale, nous la faisons ensemble.',
     call: 'Échangeons par téléphone pour définir tous les détails selon vos objectifs. Choisissez au moins 3 créneaux qui vous conviennent :', btn: 'planifier un échange →',
@@ -116,7 +118,7 @@ const T = {
     sMock: (o) => `${o}, voici votre marque en mouvement`, sGot: 'Nous avons bien reçu votre demande — Motion Media',
     sAck: 'Nous avons bien reçu vos créneaux — Motion Media', ack1: 'Merci ! Nous avons bien reçu vos créneaux :', ack2: "Nous vous confirmons l'un d'eux au plus vite, et l'invitation arrivera directement dans votre agenda.",
     at: (h) => `à ${h}`, tz: '(heure de Roumanie), 30 minutes', video: 'Visioconférence', phone: 'Appel téléphonique', sOk: (o, l) => `Confirmé : Motion Media × ${o}, ${l}`,
-    okMsg: (l) => `Rendez-vous le ${l}. L'invitation est aussi dans votre agenda.`, weCall: (p) => `Nous vous appelons au ${p}.`, role: 'Co-Founder · Motion Media' },
+    okMsg: (l) => `Rendez-vous le ${l}. L'invitation est aussi dans votre agenda.`, rSubj: (o) => `Il nous manque un détail pour ${o}`, r1: 'Il y a deux jours, nous vous avons envoyé la simulation et une invitation à un échange. Pour définir les détails de la campagne, choisissez au moins 3 créneaux qui vous conviennent :', r2: 'Si vos plans ont changé entre-temps, ignorez simplement ce message. Nous ne vous écrirons plus à ce sujet.', weCall: (p) => `Nous vous appelons au ${p}.`, role: 'Co-Founder · Motion Media' },
   es: { hi: (n) => `Hola, ${n}:`, gotB: (o) => `Gracias, hemos recibido tu solicitud. Te enviaremos la oferta para ${o} lo antes posible.`, gotF: (o) => `Gracias, hemos recibido tu solicitud. Te enviaremos una estimación para ${o} lo antes posible.`,
     mock: (o) => `Mientras tanto, así se vería ${o} por las calles de la ciudad:`, mockAlt: 'Simulación: tu logo en un scooter', mockNote: 'Simulación orientativa. El diseño final lo hacemos juntos.',
     call: 'Hablemos por teléfono para definir todos los detalles según tus objetivos. Elige al menos 3 franjas horarias en las que estés disponible:', btn: 'agenda una llamada →',
@@ -124,7 +126,7 @@ const T = {
     sMock: (o) => `${o}, así se ve tu marca en movimiento`, sGot: 'Hemos recibido tu solicitud — Motion Media',
     sAck: 'Hemos recibido tus horarios — Motion Media', ack1: '¡Gracias! Hemos recibido tus opciones para la llamada:', ack2: 'Te confirmaremos una de ellas lo antes posible y la invitación llegará directamente a tu calendario.',
     at: (h) => `a las ${h}`, tz: '(hora de Rumanía), 30 minutos', video: 'Videollamada', phone: 'Llamada telefónica', sOk: (o, l) => `Confirmado: Motion Media × ${o}, ${l}`,
-    okMsg: (l) => `Hablamos el ${l}. La invitación también está en tu calendario.`, weCall: (p) => `Te llamamos al ${p}.`, role: 'Co-Founder · Motion Media' },
+    okMsg: (l) => `Hablamos el ${l}. La invitación también está en tu calendario.`, rSubj: (o) => `Nos falta un detalle para ${o}`, r1: 'Hace dos días te enviamos la simulación y una invitación a una llamada. Para concretar los detalles de la campaña, elige al menos 3 franjas horarias en las que estés disponible:', r2: 'Si tus planes han cambiado, ignora este mensaje. No volveremos a escribirte sobre este tema.', weCall: (p) => `Te llamamos al ${p}.`, role: 'Co-Founder · Motion Media' },
   hi: { hi: (n) => `नमस्ते ${n},`, gotB: (o) => `धन्यवाद, आपका अनुरोध हमें मिल गया है। हम ${o} के लिए ऑफ़र जल्द से जल्द भेजेंगे।`, gotF: (o) => `धन्यवाद, आपका अनुरोध हमें मिल गया है। हम ${o} के लिए अनुमान जल्द से जल्द भेजेंगे।`,
     mock: (o) => `तब तक देखिए, शहर की सड़कों पर ${o} कैसा दिखेगा:`, mockAlt: 'झलक: स्कूटर पर आपका लोगो', mockNote: 'सिर्फ़ झलक। फ़ाइनल डिज़ाइन हम साथ मिलकर बनाएँगे।',
     call: 'आइए फ़ोन पर बात करके आपके लक्ष्यों के अनुसार सारी जानकारी तय करें। कृपया कम से कम 3 समय चुनें जब आप उपलब्ध हों:', btn: 'कॉल शेड्यूल करें →',
@@ -132,7 +134,7 @@ const T = {
     sMock: (o) => `${o}, देखिए आपका ब्रांड सड़क पर`, sGot: 'आपका अनुरोध हमें मिल गया है — Motion Media',
     sAck: 'आपके चुने हुए समय हमें मिल गए हैं — Motion Media', ack1: 'धन्यवाद! कॉल के लिए आपके चुने हुए समय हमें मिल गए हैं:', ack2: 'हम जल्द से जल्द इनमें से एक की पुष्टि करेंगे, और निमंत्रण सीधे आपके कैलेंडर में आएगा।',
     at: (h) => `${h} बजे`, tz: '(रोमानिया समय), 30 मिनट', video: 'वीडियो कॉल', phone: 'फ़ोन कॉल', sOk: (o, l) => `पुष्टि: Motion Media × ${o}, ${l}`,
-    okMsg: (l) => `${l} बात करते हैं। निमंत्रण आपके कैलेंडर में भी है।`, weCall: (p) => `हम आपको ${p} पर कॉल करेंगे।`, role: 'Co-Founder · Motion Media' },
+    okMsg: (l) => `${l} बात करते हैं। निमंत्रण आपके कैलेंडर में भी है।`, rSubj: (o) => `${o} के लिए बस एक जानकारी बाकी है`, r1: 'दो दिन पहले हमने आपको झलक और कॉल का निमंत्रण भेजा था। कैंपेन की जानकारी तय करने के लिए, कृपया कम से कम 3 समय चुनें जब आप उपलब्ध हों:', r2: 'अगर इस बीच आपकी योजना बदल गई है, तो इस ईमेल को अनदेखा करें। हम इस बारे में दोबारा नहीं लिखेंगे।', weCall: (p) => `हम आपको ${p} पर कॉल करेंगे।`, role: 'Co-Founder · Motion Media' },
 };
 const langOf = (d) => (LANGS.includes(d && d.l) ? d.l : 'ro');
 const tx = (d) => T[langOf(d)];
@@ -142,6 +144,16 @@ function dateL(ymd, l) {
 }
 const slotLabelL = (s, l) => `${dateL(s.slice(0, 10), l)}, ${T[l].at(s.slice(11, 16))}`;
 const signL = (l) => `<p style="margin:24px 0 0">${T[l].bye}<br><strong>Laura Paveliu</strong><br>${T[l].role}<br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>${LOGO}`;
+
+async function sheet(payload) {
+  const url = process.env.SHEET_WEBHOOK;
+  if (!url) return;
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 5000);
+    await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ secret: process.env.SHEET_SECRET || '', ...payload }), signal: ctl.signal, redirect: 'follow' });
+    clearTimeout(tm);
+  } catch (e) { console.error('sheet failed', e && e.message); }
+}
 
 function transport() {
   return nodemailer.createTransport({
@@ -295,6 +307,7 @@ async function handleLead(req, res) {
     p: profile, n: clean(b.name, 80), o: clean(b.org, 100), k: clean(b.contact, 120),
     c: clean(b.city, 60) || 'București', s: clean(b.scooters, 20), st: clean(b.start, 30),
     l: LANGS.includes(String(b.lang || '').slice(0, 2)) ? String(b.lang).slice(0, 2) : 'ro',
+    id: crypto.randomBytes(6).toString('hex'),
   };
   if (!d.p || !d.n || !d.o || !(isMail(d.k) || isPhone(d.k))) return res.status(400).json({ ok: false, error: 'invalid' });
   if (!(d.p === 'brand' ? BRAND_SC : FLEET_SC).includes(d.s)) return res.status(400).json({ ok: false, error: 'scooters' });
@@ -368,6 +381,10 @@ ${mock ? `<p style="margin:0 0 10px">${esc(L.mock(d.o))}</p><img src="cid:mock@m
       });
     } catch (e) { console.error('autoreply failed', e && e.message); }
   }
+  const L = tx(d), link = `${SITE}/programare.html?t=${encodeURIComponent(tok)}`;
+  await sheet({ type: 'lead', id: d.id, ts: now.toISOString(), when, profile: d.p === 'brand' ? 'Brand' : 'Flotă', name: d.n, org: d.o, contact: d.k, email, city: d.c, scooters: d.s, start: d.st, lang: d.l, logo: logo ? 'da' : '', link,
+    remindSubject: email ? L.rSubj(d.o) : '',
+    remindHtml: email ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#0B1626;max-width:600px"><p>${esc(L.hi(firstName(d.n)))}</p><p>${esc(L.r1)}</p><p>${btn(link, L.btn)}</p><p style="font-size:13px;color:#5B6270">${esc(L.r2)}</p><p style="margin:24px 0 0">${esc(L.bye)}<br><strong>${esc(L.team)}</strong><br>${PHONE} · office@motionmedia.ro · motionmedia.ro</p>${LOGO}${LEGAL}</div>` : '' });
   return res.status(200).json({ ok: true, t: tok });
 }
 
@@ -490,6 +507,7 @@ async function handleSlots(req, res) {
       });
     } catch (e) { console.error('slots ack failed', e && e.message); }
   }
+  await sheet({ type: 'slots', id: d.id, slots: slots.map((x) => slotLabel(x)).join(' | '), mode, phone: ph });
   return res.status(200).json({ ok: true });
 }
 
@@ -511,6 +529,7 @@ async function handleConfirm(req, res) {
       return html(res, 400, 'Lipsește linkul', '<h1>Adaugă linkul de video</h1><p class="s">Pentru o discuție video, pune în câmpul „Detalii” linkul de Google Meet. Întoarce-te și completează-l.</p>');
     }
     const where = meet || details;
+    await sheet({ type: 'confirmed', id: d.id, slot: label });
     if (d.e) {
       try {
         await transport().sendMail({

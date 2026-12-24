@@ -49,3 +49,16 @@ La confirmarea unei programări, funcția creează evenimentul în calendar, cu 
 4. Formularul trimis declanșează `generate_lead` (GA4), `Lead` (Meta) și `SubmitForm` (TikTok). Pentru LinkedIn, conversia se creează în Campaign Manager ca „page load” pe o pagină de mulțumire sau ca eveniment, separat.
 5. Test: deschide `/?cookie-preview` ca să vezi bannerul chiar fără ID-uri.
 6. Politica de confidențialitate (secțiunea 12) descrie deja aceste instrumente; publică-le împreună cu ID-urile.
+
+## 6. Copie în Google Sheet + reamintire după 48 h (recomandat)
+
+Fiecare cerere ajunge și într-un Google Sheet (cu status: nou → intervale propuse → confirmat), iar clienții care nu își aleg intervalele primesc o singură reamintire după 48 h, în limba în care au navigat.
+
+1. Din contul office@motionmedia.ro creează un Google Sheet nou („Motion Media — Cereri”).
+2. Extensii → Apps Script → lipește conținutul din `scripts/google-sheet.gs` → Salvează.
+3. Setări proiect → Proprietăți script → `SECRET` = un șir lung, aleator.
+4. Rulează funcția `setup` o dată și acceptă permisiunile.
+5. Implementare → Implementare nouă → Aplicație web (Execută ca: Eu · Acces: Oricine) → copiază URL-ul.
+6. În Vercel: `SHEET_WEBHOOK` = URL-ul de la pasul 5, `SHEET_SECRET` = același șir ca la pasul 3. Redeploy.
+
+Fără aceste două variabile, site-ul funcționează normal, doar fără copie și fără reamintire.
