@@ -47,39 +47,48 @@ textarea{width:100%;font:inherit;font-size:16px;min-height:84px;padding:12px;bor
 .ok h2{margin:0 0 10px;font-weight:500;letter-spacing:-.04em;font-size:38px}.ok h2 em{color:#CAD49A}
 .ok p{margin:0;color:#A9B2C0;line-height:1.5}
 .small{font-size:12.5px;color:#7A808C;line-height:1.5}.small a,.lead a{color:#0B1626}
+.mm-lang{display:none!important}
 </style></head><body>
 <header><a href="./"><img src="img/logo-264.webp" alt="Motion Media" width="104" height="53"></a></header>
 <main>
 <div id="nok" hidden><span class="k">Programare</span><h1>Linkul nu <em>funcționează.</em></h1><p class="lead">Folosește linkul din e-mailul primit de la noi sau <a href="./#contact">completează formularul</a>.</p></div>
 <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
- <span class="k">Programare · ora României</span>
- <h1>Programează <em>o discuție.</em></h1>
+ <span class="k" id="kk">Programare · ora României</span>
+ <h1 id="h1">Programează <em>o discuție.</em></h1>
  <p class="lead" id="hello"></p>
- <div id="wph" hidden><p class="q">La ce număr te sunăm? *</p><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" style="width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #9AA0AA;border-radius:12px;background:#fff;color:#0B1626"></div>
+ <div id="wph" hidden><p class="q" id="qph">La ce număr te sunăm? *</p><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx" maxlength="30" style="width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #9AA0AA;border-radius:12px;background:#fff;color:#0B1626"></div>
  <div class="cal" aria-label="Calendar">
   <div class="calh"><button type="button" class="nav" id="prev" aria-label="Săptămâna anterioară">←</button><b id="range"></b><button type="button" class="nav" id="next" aria-label="Săptămâna următoare">→</button></div>
   <div class="grid" id="grid"></div>
   <div class="times" id="times" hidden><p id="tday"></p><div class="chips" id="tchips"></div></div>
  </div>
- <div><p class="q">Variantele tale <span id="cnt">(0, minimum 3)</span></p><div class="sel" id="sel"></div></div>
- <div><p class="q">Vrei să ne spui ceva înainte? (opțional)</p><textarea id="note" maxlength="600" placeholder="ex.: Mă interesează în special zona de nord a orașului."></textarea></div>
+ <div><p class="q"><span id="qsel">Variantele tale</span> <span id="cnt">(0, minimum 3)</span></p><div class="sel" id="sel"></div></div>
+ <div><p class="q" id="qnote">Vrei să ne spui ceva înainte? (opțional)</p><textarea id="note" maxlength="600" placeholder="ex.: Mă interesează în special zona de nord a orașului."></textarea></div>
  <p class="err" id="err" hidden></p>
  <button class="send" id="send" disabled>trimite variantele →</button>
- <p class="small">Alege minimum 3 intervale orare, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+ <p class="small" id="small">Alege minimum 3 intervale orare, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
 </div>
-<div id="done" class="ok" hidden><h2>ai prins <em>verde.</em></h2><p id="donep"></p></div>
+<div id="done" class="ok" hidden><h2 id="doneh">ai prins <em>verde.</em></h2><p id="donep"></p></div>
 </main>
 <script>
 (function(){
+const PL={
+ro:{loc:'ro-RO',k:'Programare · ora României',h1:'Programează <em>o discuție.</em>',hello:f=>(f?'Bună, '+f+'. ':'')+'Ne putem auzi la telefon pentru a stabili toate detaliile, în funcție de obiectivele tale. Te rugăm să alegi minimum 3 intervale orare în care ai fi disponibil, în zile diferite. Îți confirmăm unul dintre ele.',ph:'La ce număr te sunăm? *',prev:'Săptămâna anterioară',next:'Săptămâna următoare',sel:'Variantele tale',min:n=>'('+n+', minimum 3)',note:'Vrei să ne spui ceva înainte? (opțional)',noteph:'ex.: Mă interesează în special zona de nord a orașului.',send:'trimite variantele →',small:'Alege minimum 3 intervale orare, în zile diferite. Îți confirmăm una dintre ele cât de repede putem, iar invitația îți ajunge direct în calendar. Te sunăm noi, la ora stabilită. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.',done:'ai prins <em>verde.</em>',dows:['lun','mar','mie','joi','vin'],pick:' · alege ora:',at:h=>', ora '+h,rm:'Șterge varianta',empty:'Alege o zi din calendar, apoi ora.',max:'Poți alege cel mult 5 variante. Șterge una ca să adaugi alta.',need:'Alege, te rog, minimum 3 intervale orare, în zile diferite.',badph:'Lasă-ne, te rog, un număr de telefon valid.',sending:'se trimite…',got:n=>'Am primit '+(n===1?'varianta ta':'cele '+n+' variante')+'. Îți confirmăm una cât de repede putem, iar invitația îți ajunge direct în calendar.',exp:'Linkul a expirat. Scrie-ne la office@motionmedia.ro și stabilim împreună.',fail:'Nu am putut trimite variantele. Încearcă din nou sau scrie-ne la office@motionmedia.ro.',title:'Programează o discuție — Motion Media'},
+en:{loc:'en-GB',k:'Scheduling · Romania time',h1:'Schedule <em>a call.</em>',hello:f=>(f?'Hi '+f+'. ':'')+"Let's have a quick call to go over the details and tailor the campaign to your goals. Please choose at least 3 time slots on different days, and we'll confirm one of them.",ph:'What number should we call? *',prev:'Previous week',next:'Next week',sel:'Your time slots',min:n=>'('+n+', at least 3)',note:'Anything you’d like us to know beforehand? (optional)',noteph:"e.g. I'm especially interested in the north of the city.",send:'send my time slots →',small:"Choose at least 3 time slots on different days. We'll confirm one of them as soon as we can, and the invitation will go straight to your calendar. We'll call you at the agreed time. More in our <a href=\"confidentialitate.html\">Privacy policy</a>.",done:"you've got the <em>green light.</em>",dows:['Mon','Tue','Wed','Thu','Fri'],pick:' · choose a time:',at:h=>', at '+h,rm:'Remove',empty:'Pick a day in the calendar, then a time.',max:'You can choose up to 5 time slots. Remove one to add another.',need:'Please choose at least 3 time slots on different days.',badph:'Please leave us a valid phone number.',sending:'sending…',got:n=>"We've received your "+n+' time slot'+(n===1?'':'s')+". We'll confirm one as soon as we can, and the invitation will go straight to your calendar.",exp:"This link has expired. Write to us at office@motionmedia.ro and we'll find a time together.",fail:"We couldn't send your time slots. Please try again or write to us at office@motionmedia.ro.",title:'Schedule a call — Motion Media'},
+fr:{loc:'fr-FR',k:'Rendez-vous · heure de Roumanie',h1:'Planifions <em>un échange.</em>',hello:f=>(f?'Bonjour '+f+'. ':'')+'Échangeons par téléphone pour définir tous les détails selon vos objectifs. Choisissez au moins 3 créneaux, sur des jours différents : nous vous en confirmerons un.',ph:'À quel numéro pouvons-nous vous appeler ? *',prev:'Semaine précédente',next:'Semaine suivante',sel:'Vos créneaux',min:n=>'('+n+', au moins 3)',note:'Souhaitez-vous nous dire quelque chose avant ? (facultatif)',noteph:'ex. : Le nord de la ville m’intéresse particulièrement.',send:'envoyer mes créneaux →',small:'Choisissez au moins 3 créneaux, sur des jours différents. Nous vous en confirmons un au plus vite, et l’invitation arrive directement dans votre agenda. Nous vous appelons à l’heure convenue. Plus de détails dans notre <a href="confidentialitate.html">Politique de confidentialité</a>.',done:'feu <em>vert.</em>',dows:['lun','mar','mer','jeu','ven'],pick:' · choisissez l’heure :',at:h=>', à '+h,rm:'Supprimer',empty:'Choisissez un jour dans le calendrier, puis l’heure.',max:'Vous pouvez choisir 5 créneaux au maximum. Supprimez-en un pour en ajouter un autre.',need:'Merci de choisir au moins 3 créneaux, sur des jours différents.',badph:'Merci d’indiquer un numéro de téléphone valide.',sending:'envoi…',got:n=>'Nous avons bien reçu '+(n===1?'votre créneau':'vos '+n+' créneaux')+'. Nous vous en confirmons un au plus vite, et l’invitation arrivera directement dans votre agenda.',exp:'Ce lien a expiré. Écrivez-nous à office@motionmedia.ro et nous trouverons un moment ensemble.',fail:'Impossible d’envoyer vos créneaux. Réessayez ou écrivez-nous à office@motionmedia.ro.',title:'Planifier un échange — Motion Media'},
+es:{loc:'es-ES',k:'Agenda · hora de Rumanía',h1:'Agenda <em>una llamada.</em>',hello:f=>(f?'Hola, '+f+'. ':'')+'Hablemos por teléfono para definir todos los detalles según tus objetivos. Elige al menos 3 franjas horarias en días distintos y te confirmaremos una.',ph:'¿A qué número te llamamos? *',prev:'Semana anterior',next:'Semana siguiente',sel:'Tus opciones',min:n=>'('+n+', mínimo 3)',note:'¿Quieres contarnos algo antes? (opcional)',noteph:'p. ej.: Me interesa sobre todo la zona norte de la ciudad.',send:'enviar mis horarios →',small:'Elige al menos 3 franjas horarias en días distintos. Te confirmaremos una lo antes posible y la invitación llegará directamente a tu calendario. Te llamamos a la hora acordada. Más información en nuestra <a href="confidentialitate.html">Política de privacidad</a>.',done:'luz <em>verde.</em>',dows:['lun','mar','mié','jue','vie'],pick:' · elige la hora:',at:h=>', a las '+h,rm:'Eliminar',empty:'Elige un día en el calendario y luego la hora.',max:'Puedes elegir hasta 5 opciones. Elimina una para añadir otra.',need:'Elige al menos 3 franjas horarias en días distintos.',badph:'Déjanos un número de teléfono válido.',sending:'enviando…',got:n=>'Hemos recibido '+(n===1?'tu opción':'tus '+n+' opciones')+'. Te confirmaremos una lo antes posible y la invitación llegará directamente a tu calendario.',exp:'Este enlace ha caducado. Escríbenos a office@motionmedia.ro y buscamos un momento juntos.',fail:'No hemos podido enviar tus horarios. Inténtalo de nuevo o escríbenos a office@motionmedia.ro.',title:'Agenda una llamada — Motion Media'},
+hi:{loc:'hi-IN',k:'शेड्यूलिंग · रोमानिया समय',h1:'कॉल <em>शेड्यूल करें।</em>',hello:f=>(f?'नमस्ते '+f+'। ':'')+'आइए फ़ोन पर बात करके आपके लक्ष्यों के अनुसार सारी जानकारी तय करें। कृपया अलग-अलग दिनों में कम से कम 3 समय चुनें, हम उनमें से एक की पुष्टि करेंगे।',ph:'हम आपको किस नंबर पर कॉल करें? *',prev:'पिछला हफ़्ता',next:'अगला हफ़्ता',sel:'आपके चुने हुए समय',min:n=>'('+n+', कम से कम 3)',note:'पहले कुछ बताना चाहेंगे? (वैकल्पिक)',noteph:'जैसे: मुझे ख़ास तौर पर शहर के उत्तरी हिस्से में रुचि है।',send:'मेरे समय भेजें →',small:'अलग-अलग दिनों में कम से कम 3 समय चुनें। हम जल्द से जल्द इनमें से एक की पुष्टि करेंगे, और निमंत्रण सीधे आपके कैलेंडर में आएगा। तय समय पर हम आपको कॉल करेंगे। ज़्यादा जानकारी: <a href="confidentialitate.html">गोपनीयता नीति</a>।',done:'आपको मिल गई <em>हरी झंडी।</em>',dows:['सोम','मंगल','बुध','गुरु','शुक्र'],pick:' · समय चुनें:',at:h=>', '+h+' बजे',rm:'हटाएँ',empty:'कैलेंडर में दिन चुनें, फिर समय।',max:'आप ज़्यादा से ज़्यादा 5 समय चुन सकते हैं। नया जोड़ने के लिए एक हटाएँ।',need:'कृपया अलग-अलग दिनों में कम से कम 3 समय चुनें।',badph:'कृपया एक सही फ़ोन नंबर दें।',sending:'भेजा जा रहा है…',got:n=>'आपके '+n+' समय हमें मिल गए हैं। हम जल्द से जल्द एक की पुष्टि करेंगे, और निमंत्रण सीधे आपके कैलेंडर में आएगा।',exp:'यह लिंक समाप्त हो गया है। office@motionmedia.ro पर लिखें, हम साथ मिलकर समय तय करेंगे।',fail:'आपके समय नहीं भेजे जा सके। दोबारा कोशिश करें या office@motionmedia.ro पर लिखें।',title:'कॉल शेड्यूल करें — Motion Media'}};
 const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),T=qs.get('t');
-let lead=null;try{lead=JSON.parse(atob(T.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')));}catch(e){}
+let lead=null;try{lead=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(T.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));}catch(e){}
 if(!T||!lead||!lead.n){$('nok').hidden=false;return;}
 $('app').hidden=false;
+const LG=PL[lead.l]?lead.l:'ro',X=PL[LG];document.documentElement.lang=LG;document.title=X.title;try{localStorage.setItem('mm-lang',LG)}catch(e){}
+$('kk').textContent=X.k;$('h1').innerHTML=X.h1;$('qph').textContent=X.ph;$('prev').setAttribute('aria-label',X.prev);$('next').setAttribute('aria-label',X.next);$('qsel').textContent=X.sel;$('qnote').textContent=X.note;$('note').placeholder=X.noteph;$('send').textContent=X.send;$('small').innerHTML=X.small;$('doneh').innerHTML=X.done;
 const first=(lead.n||'').split(' ')[0];
-$('hello').textContent=(first?'Bună, '+first+'. ':'')+'Ne putem auzi la telefon pentru a stabili toate detaliile, în funcție de obiectivele tale. Te rugăm să alegi minimum 3 intervale orare în care ai fi disponibil, în zile diferite. Îți confirmăm unul dintre ele.';
+$('hello').textContent=X.hello(first);
 const HOL=['01-01','01-02','01-06','01-07','01-24','05-01','06-01','08-15','11-30','12-01','12-25','12-26'];
 const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
-const fmt=(o)=>new Intl.DateTimeFormat('ro-RO',Object.assign({timeZone:'UTC'},o));
+const fmt=(o)=>new Intl.DateTimeFormat(X.loc,Object.assign({timeZone:'UTC'},o));
 const ymdOf=t=>new Date(t).toISOString().slice(0,10);
 // „azi” în ora României
 const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -94,16 +103,16 @@ function render(){
  const start=monday+week*7*864e5,days=[0,1,2,3,4].map(i=>start+i*864e5);
  $('range').textContent=fmt({day:'numeric',month:'short'}).format(new Date(days[0]))+' – '+fmt({day:'numeric',month:'short'}).format(new Date(days[4]));
  $('prev').disabled=week<=0;$('next').disabled=week>=8;
- const dows=['lun','mar','mie','joi','vin'];
+ const dows=X.dows;
  $('grid').innerHTML=dows.map(d=>'<div class="dow">'+d+'</div>').join('')+days.map(t=>{const y=ymdOf(t),ok=dayHasSlot(t),has=S.sel.some(s=>s.startsWith(y));
   return '<button type="button" class="day'+(cur===t?' cur':'')+(has?' has':'')+'" data-t="'+t+'"'+(ok?'':' disabled')+' aria-label="'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(t))+'"><span>'+new Date(t).getUTCDate()+'</span><small>'+fmt({month:'short'}).format(new Date(t))+'</small></button>'}).join('');
- if(cur&&days.includes(cur)){const y=ymdOf(cur);$('times').hidden=false;$('tday').textContent=fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(cur))+' · alege ora:';
+ if(cur&&days.includes(cur)){const y=ymdOf(cur);$('times').hidden=false;$('tday').textContent=fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(cur))+X.pick;
   $('tchips').innerHTML=TIMES.map(hm=>'<button type="button" class="chip'+(S.sel.includes(y+'T'+hm)?' on':'')+'" data-s="'+y+'T'+hm+'"'+(slotOk(cur,hm)?'':' disabled')+'>'+hm+'</button>').join('');}
  else $('times').hidden=true;
- $('sel').innerHTML=S.sel.length?S.sel.map(s=>'<div class="it"><span>'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(s.slice(0,10)+'T00:00:00Z'))+', ora '+s.slice(11)+'</span><button type="button" data-rm="'+s+'" aria-label="Șterge varianta">×</button></div>').join(''):'<div class="empty">Alege o zi din calendar, apoi ora.</div>';
- $('cnt').textContent=(S.sel.length<3?'('+S.sel.length+', minimum 3)':'('+S.sel.length+')');$('send').disabled=S.sel.length<3;
+ $('sel').innerHTML=S.sel.length?S.sel.map(s=>'<div class="it"><span>'+fmt({weekday:'long',day:'numeric',month:'long'}).format(new Date(s.slice(0,10)+'T00:00:00Z'))+X.at(s.slice(11))+'</span><button type="button" data-rm="'+s+'" aria-label="'+X.rm+'">×</button></div>').join(''):'<div class="empty">'+X.empty+'</div>';
+ $('cnt').textContent=(S.sel.length<3?X.min(S.sel.length):'('+S.sel.length+')');$('send').disabled=S.sel.length<3;
 }
-function add(s){const y=s.slice(0,10);S.sel=S.sel.filter(x=>!x.startsWith(y));if(S.sel.length>=5){err('Poți alege cel mult 5 variante. Șterge una ca să adaugi alta.');return;}S.sel.push(s);S.sel.sort();err('');}
+function add(s){const y=s.slice(0,10);S.sel=S.sel.filter(x=>!x.startsWith(y));if(S.sel.length>=5){err(X.max);return;}S.sel.push(s);S.sel.sort();err('');}
 function err(m){$('err').textContent=m||'';$('err').hidden=!m;}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;cur=+b.dataset.t;render();$('times').scrollIntoView({behavior:'smooth',block:'nearest'});});
 $('tchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const s=b.dataset.s;if(S.sel.includes(s)){S.sel=S.sel.filter(x=>x!==s);}else add(s);render();});
@@ -114,13 +123,13 @@ $('prev').addEventListener('click',()=>{week--;cur=null;render();});$('next').ad
 const pre=qs.get('s');if(pre&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(pre)){const t=Date.parse(pre.slice(0,10)+'T00:00:00Z');if(TIMES.includes(pre.slice(11))&&slotOk(t,pre.slice(11))){add(pre);cur=t;week=Math.max(0,Math.floor((t-monday)/(7*864e5)));}}
 else{const f=[...Array(10).keys()].map(i=>today+i*864e5).find(dayHasSlot);if(f&&f>=monday+7*864e5)week=1;}
 render();
-$('send').addEventListener('click',async()=>{if(S.sel.length<3){err('Alege, te rog, minimum 3 intervale orare, în zile diferite.');return;}const phone=needPh?$('ph').value.trim():'';if(needPh&&!isPh(phone)){err('Lasă-ne, te rog, un număr de telefon valid.');$('ph').focus();return;}const b=$('send'),l=b.textContent;b.disabled=true;b.textContent='se trimite…';
+$('send').addEventListener('click',async()=>{if(S.sel.length<3){err(X.need);return;}const phone=needPh?$('ph').value.trim():'';if(needPh&&!isPh(phone)){err(X.badph);$('ph').focus();return;}const b=$('send'),l=b.textContent;b.disabled=true;b.textContent=X.sending;
  try{const r=await fetch('/api/lead?a=slots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:T,slots:S.sel,mode:'telefon',phone,note:$('note').value.trim()})});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||r.status);
-  $('app').hidden=true;$('done').hidden=false;$('donep').textContent='Am primit '+(S.sel.length===1?'varianta ta':'cele '+S.sel.length+' variante')+'. Îți confirmăm una cât de repede putem, iar invitația îți ajunge direct în calendar.';window.scrollTo({top:0,behavior:'smooth'});
- }catch(e){b.disabled=false;b.textContent=l;err(String(e.message)==='token'?'Linkul a expirat. Scrie-ne la office@motionmedia.ro și stabilim împreună.':'Nu am putut trimite variantele. Încearcă din nou sau scrie-ne la office@motionmedia.ro.');}
+  $('app').hidden=true;$('done').hidden=false;$('donep').textContent=X.got(S.sel.length);window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){b.disabled=false;b.textContent=l;err(String(e.message)==='token'?X.exp:X.fail);}
 });
 })();
 </script>
-<script src="consent.js"></script>
+<script src="i18n.js"></script><script src="consent.js"></script>
 </body></html>
