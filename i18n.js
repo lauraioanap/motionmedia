@@ -24,7 +24,7 @@
     "parcat „la întâmplare”.": ["parked “creatively”.", "garée « avec créativité ».", "aparcada «con creatividad».", "“अपने अंदाज़ में” खड़ा।"],
     "zi de zi. peste tot.": ["every day. everywhere.", "tous les jours. partout.", "todos los días. en todas partes.", "हर दिन। हर जगह।"],
     "Transformăm kilometrii livratorilor în vizibilitate pentru brandul tău.": ["We turn the kilometres couriers ride into visibility for your brand.", "Les kilomètres parcourus par les livreurs deviennent de la visibilité pour votre marque.", "Convertimos los kilómetros que recorren los repartidores en visibilidad para tu marca.", "डिलीवरी राइडर्स जितने किलोमीटर चलते हैं, हम उन्हें आपके ब्रांड की पहचान में बदल देते हैं।"],
-    "cere oferta →": ["Get your offer →", "Recevoir mon offre →", "Recibe tu oferta →", "अपना ऑफ़र पाएँ →"],
+    "cere oferta →": ["Request an offer →", "Recevoir mon offre →", "Recibe tu oferta →", "अपना ऑफ़र पाएँ →"],
     'cum funcționează ↓': ['how it works ↓', 'comment ça marche ↓', 'cómo funciona ↓', 'यह कैसे काम करता है ↓'],
 
     // problema
