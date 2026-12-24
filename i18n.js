@@ -299,7 +299,7 @@
     });
   }
   function setLang(l, save) {
-    if (LANGS.indexOf(l) < 0) l = 'en';
+    if (LANGS.indexOf(l) < 0) l = 'ro';
     lang = l;
     if (save) { try { localStorage.setItem(KEY, l); } catch (e) {} }
     applyAll();
@@ -308,7 +308,7 @@
     try { var s = localStorage.getItem(KEY); if (s && LANGS.indexOf(s) >= 0) return s; } catch (e) {}
     var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ro']);
     for (var i = 0; i < list.length; i++) { var c = String(list[i]).toLowerCase().slice(0, 2); if (LANGS.indexOf(c) >= 0) return c; }
-    return 'en';
+    return 'ro';
   }
   function start() {
     buildSwitch();
